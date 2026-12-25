@@ -91,6 +91,23 @@ test('if the scripts never arrive, the text appears by itself', async ({ browser
   await page.close()
 })
 
+test('a slow computer, at ten frames a second, types just as fast', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.requestAnimationFrame = (draw) => window.setTimeout(() => draw(performance.now()), 100)
+    window.cancelAnimationFrame = (id) => clearTimeout(id)
+  })
+  await page.goto('/')
+  await typed(page)
+  expect(await page.evaluate(() => performance.now())).toBeLessThan(4000)
+})
+
+test('a font that never arrives does not hold the words back', async ({ page }) => {
+  await page.route('**/*.woff2', () => {})
+  await page.goto('/', { waitUntil: 'commit' })
+  await expect(page.locator('html.ready')).toBeAttached()
+  await typed(page)
+})
+
 test.describe('with animations turned off', () => {
   test.use(still)
   test('the whole text is there at once', async ({ page }) => {

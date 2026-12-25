@@ -43,10 +43,13 @@ test('every link leads to the right place', async ({ page }) => {
     linkedin,
     github,
   ])
-  for (const link of await outside.all()) await expect(link).toHaveAttribute('rel', 'noreferrer')
-  for (const link of await page.locator('a[href^="#"]').all()) {
-    await expect(page.locator((await link.getAttribute('href'))!)).toHaveCount(1)
-  }
+  const rels = await outside.evaluateAll((all) => all.map((a) => a.getAttribute('rel')))
+  expect(new Set(rels)).toEqual(new Set(['noreferrer']))
+  const inside = page.locator('a[href^="#"]')
+  const nowhere = await inside.evaluateAll((all) =>
+    all.map((a) => a.getAttribute('href')!).filter((id) => !document.querySelector(id)),
+  )
+  expect(nowhere).toEqual([])
 })
 
 test('every picture loads, also in the projects that are still closed', async ({ page }) => {
