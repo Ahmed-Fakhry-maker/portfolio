@@ -1,4 +1,4 @@
-import { expect, test as base } from '@playwright/test'
+import { expect, test as base, type Page } from '@playwright/test'
 
 /** Every test also fails when the browser reports an error or a warning. */
 export const test = base.extend<{ quiet: void }>({
@@ -20,3 +20,10 @@ export { expect }
 export const PROJECTS = ['Mavora', 'Perch', 'FrameLab', 'Paylane', 'Ummah Academy']
 /** For tests where nothing has to move. */
 export const still = { contextOptions: { reducedMotion: 'reduce' as const } }
+
+/** Opens the page in one of its palettes, like someone who chose it on an earlier visit. */
+export const visitIn = async (page: Page, theme: 'dark' | 'light') => {
+  await page.addInitScript((theme) => localStorage.setItem('theme', theme), theme)
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+}

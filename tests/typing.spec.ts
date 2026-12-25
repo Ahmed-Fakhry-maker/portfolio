@@ -91,6 +91,20 @@ test('if the scripts never arrive, the text appears by itself', async ({ browser
   await page.close()
 })
 
+test('the gradient words type themselves too', async ({ page }) => {
+  await page.goto('/')
+  const words = page.locator('h1 .gradient')
+  const covered = () => words.evaluate((el) => el.style.getPropertyValue('--untyped'))
+  expect(await covered()).toBe('100%')
+  const seen: number[] = []
+  while (await covered()) {
+    seen.push(parseFloat(await covered()) || 0)
+    await page.waitForTimeout(40)
+  }
+  const widths = seen.filter((left, i) => left !== seen[i - 1])
+  expect(widths.length, 'steps from covered to typed').toBeGreaterThan(5)
+})
+
 test('a slow computer, at ten frames a second, types just as fast', async ({ page }) => {
   await page.addInitScript(() => {
     window.requestAnimationFrame = (draw) => window.setTimeout(() => draw(performance.now()), 100)
