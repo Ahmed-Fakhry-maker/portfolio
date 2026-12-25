@@ -1,21 +1,26 @@
 import type { Page } from '@playwright/test'
 import { expect, still, test } from './page.ts'
 
-/** The words that aren't typed yet, without closed projects: on the whole page, or on the screen. */
-const untyped = (page: Page, where: 'anywhere' | 'on screen') =>
-  page.evaluate((where) => {
-    const ranges = [...(CSS.highlights.get('untyped') ?? [])] as Range[]
-    const seen = (el: Range | Element) => {
-      const box = el.getClientRects()[0]
-      return box && (where === 'anywhere' || (box.top < innerHeight && box.bottom > 0))
-    }
-    return [
-      ...ranges.filter((range) => seen(range)).map((range) => range.toString()),
-      ...[...document.querySelectorAll('.waiting')]
-        .filter((el) => seen(el))
-        .map((el) => el.tagName),
-    ]
-  }, where)
+/** The words that aren't typed yet, without closed projects: on the screen or anywhere, in one part of the page. */
+const untyped = (page: Page, where: 'anywhere' | 'on screen', part = '.page') =>
+  page.evaluate(
+    ([where, part]) => {
+      const ranges = ([...(CSS.highlights.get('untyped') ?? [])] as Range[]).filter((range) =>
+        range.startContainer.parentElement!.closest(part),
+      )
+      const seen = (el: Range | Element) => {
+        const box = el.getClientRects()[0]
+        return box && (where === 'anywhere' || (box.top < innerHeight && box.bottom > 0))
+      }
+      return [
+        ...ranges.filter((range) => seen(range)).map((range) => range.toString()),
+        ...[...document.querySelectorAll(`${part} .waiting`)]
+          .filter((el) => seen(el))
+          .map((el) => el.tagName),
+      ]
+    },
+    [where, part] as const,
+  )
 const typed = (page: Page) =>
   expect.poll(() => untyped(page, 'on screen'), { timeout: 8000, intervals: [50] }).toEqual([])
 
@@ -56,11 +61,11 @@ test('a project types its facts when it opens, and never twice', async ({ page }
   await typed(page)
   const row = page.getByRole('button', { name: /^Perch/ })
   await row.click()
-  expect((await untyped(page, 'anywhere')).join()).toContain('17,000 lines')
+  expect((await untyped(page, 'anywhere', '#perch')).join()).toContain('17,000 lines')
   await typed(page)
   await row.click()
   await row.click()
-  expect(await untyped(page, 'on screen')).toEqual([])
+  expect(await untyped(page, 'anywhere', '#perch')).toEqual([])
 })
 
 test('a part is complete at once when the keyboard reaches it', async ({ page }) => {
