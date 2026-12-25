@@ -4,18 +4,25 @@ import { BandPanel } from './BandPanel.tsx'
 
 type Props = {
   project: Project
+  /** Counted from 1. It decides the colours of the band. */
+  place: number
   open: boolean
   loading: 'eager' | 'lazy'
   onPress: (row: HTMLElement) => void
 }
 
-export function Band({ project, open, loading, onPress }: Props) {
-  const { id, name, colours, what, tools } = project
+export function Band({ project, place, open, loading, onPress }: Props) {
+  const { id, name, what, tools } = project
   return (
     <article
       className="band"
       id={id}
-      style={{ '--band': colours[0], '--band-end': colours[1] } as CSSProperties}
+      style={
+        {
+          '--band': `var(--band-${place})`,
+          '--band-end': `var(--band-${place + 2})`,
+        } as CSSProperties
+      }
     >
       <h3>
         <button

@@ -30,6 +30,16 @@
   --accent: light-dark(#1d4fd0, #8db4ff);
   --accent-end: light-dark(#067a70, #6fe3cf);
   --on-accent: light-dark(#ffffff, #0a1020);
+
+  /* The project bands, from the blue of the page to its green. Each band goes from its own colour
+     to the one two steps on, so one more project needs one more colour here. */
+  --band-1: light-dark(#2657d0, #2950ad);
+  --band-2: light-dark(#0b629f, #08568d);
+  --band-3: light-dark(#0a6181, #075571);
+  --band-4: light-dark(#095e6d, #06525f);
+  --band-5: light-dark(#085a5d, #054d50);
+  --band-6: light-dark(#07564f, #044943);
+  --band-7: light-dark(#065142, #044437);
 }
 
 /* The button in the header sets this, and public/theme.js on the next visit. */

@@ -52,7 +52,7 @@
   font-weight: 600;
 }
 
-/* 84% white has a contrast of 4.6 on FrameLab's green, the lightest band. */
+/* 84% white has a contrast of 4.9 on the lightest band, the first one in light. */
 .tools {
   color: rgb(255 255 255 / 0.84);
 }
