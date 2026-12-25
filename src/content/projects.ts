@@ -13,8 +13,8 @@ import { github } from './profile.ts'
 export type Project = {
   id: string
   name: string
-  /** The colour of its band. White text on it needs a contrast of at least 4.5. */
-  colour: string
+  /** Its band goes from its own colour to a neighbour. White text needs a contrast of 4.5 on both. */
+  colours: [string, string]
   what: string
   tools: string
   facts: string[]
@@ -28,7 +28,7 @@ export const projects: Project[] = [
   {
     id: 'mavora',
     name: 'Mavora',
-    colour: '#2358D8',
+    colours: ['#2358D8', '#0A6A9E'],
     what: 'Demo store with 100 products, carts, accounts and reviews',
     tools: 'Node.js, PostgreSQL, Firebase, Playwright',
     facts: [
@@ -49,7 +49,7 @@ export const projects: Project[] = [
   {
     id: 'perch',
     name: 'Perch',
-    colour: '#1D2B2F',
+    colours: ['#1D2B2F', '#24525A'],
     what: 'Offline task manager for Windows, in a notch at the top of the screen',
     tools: 'C++, Windows API',
     facts: [
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   {
     id: 'framelab',
     name: 'FrameLab',
-    colour: '#067268',
+    colours: ['#067268', '#0B5C86'],
     what: 'CV and cover letter maker that runs in the browser',
     tools: 'React, TypeScript, Fabric.js, Tailwind CSS',
     facts: [
@@ -91,7 +91,7 @@ export const projects: Project[] = [
   {
     id: 'paylane',
     name: 'Paylane',
-    colour: '#1C3A5E',
+    colours: ['#1C3A5E', '#2F5E9E'],
     what: 'Workspace for salaries, budgets and approvals',
     tools: 'JavaScript, Node.js, PostgreSQL',
     facts: [
@@ -112,7 +112,7 @@ export const projects: Project[] = [
   {
     id: 'ummah',
     name: 'Ummah Academy',
-    colour: '#174F41',
+    colours: ['#174F41', '#1C6E53'],
     what: 'Website and learning portal for an online academy, in English and Arabic',
     tools: 'React, TypeScript, Express, PostgreSQL',
     facts: [

@@ -1,7 +1,5 @@
 .contact {
-  position: relative;
   padding-block: 112px 120px;
-  background: var(--page);
 }
 
 .contact > h2 {

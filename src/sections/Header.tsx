@@ -1,4 +1,5 @@
 import { profile } from '../content/profile.ts'
+import { ThemeButton } from '../theme/ThemeButton.tsx'
 import './header.css'
 
 export function Header() {
@@ -11,6 +12,7 @@ export function Header() {
       <nav aria-label="Main">
         <a href="#projects">Projects</a> <a href="#skills">Skills</a> <a href="#contact">Contact</a>
       </nav>
+      <ThemeButton />
     </header>
   )
 }

@@ -10,10 +10,10 @@ export function Opening() {
       <div className="words">
         <div>
           <h1>
-            <span>{profile.name}</span> <span>{profile.role}</span>
+            <span>{profile.name}</span> <span className="gradient">{profile.role}</span>
           </h1>
           <p className="lead">{profile.lead}</p>
-          <p className="place on-phone">{profile.place}</p>
+          <p className="place">{profile.place}</p>
         </div>
         <ContactLinks />
       </div>

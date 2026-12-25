@@ -1,7 +1,5 @@
 .background {
-  position: relative;
   padding-top: 88px;
-  background: var(--page);
 }
 
 @container page (700px <= width < 1100px) {

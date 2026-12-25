@@ -1,8 +1,5 @@
-/* Its own background, so the bands can slide under it. */
 .skills {
-  position: relative;
   padding-top: 112px;
-  background: var(--page);
 }
 
 .skills > h2 {

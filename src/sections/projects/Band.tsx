@@ -10,9 +10,13 @@ type Props = {
 }
 
 export function Band({ project, open, loading, onPress }: Props) {
-  const { id, name, colour, what, tools } = project
+  const { id, name, colours, what, tools } = project
   return (
-    <article className="band" id={id} style={{ '--band': colour } as CSSProperties}>
+    <article
+      className="band"
+      id={id}
+      style={{ '--band': colours[0], '--band-end': colours[1] } as CSSProperties}
+    >
       <h3>
         <button
           type="button"

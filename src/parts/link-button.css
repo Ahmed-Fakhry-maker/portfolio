@@ -24,8 +24,8 @@
 
 .button.fill {
   border: 0;
-  background: var(--ink);
-  color: var(--page);
+  background: linear-gradient(90deg, var(--accent), var(--accent-end));
+  color: var(--on-accent);
 }
 
 .button.fill:hover {

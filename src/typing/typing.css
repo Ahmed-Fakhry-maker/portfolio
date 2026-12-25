@@ -4,6 +4,10 @@
     color: transparent;
   }
 
+  .gradient {
+    clip-path: inset(-0.5em var(--untyped, -0.5em) -0.5em -0.5em);
+  }
+
   .waiting {
     opacity: 0 !important;
     transition: none !important;

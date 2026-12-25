@@ -12,23 +12,34 @@
   src: url('../assets/fonts/inter-latin-600-normal.woff2') format('woff2');
 }
 
+/* The palettes. Each colour is written as light-dark(in light, in dark). */
 :root {
   color-scheme: dark;
-  --page: #131518;
-  --raised: #1c1f23;
-  --line: #32363c;
-  --ink: #f2f3f5;
-  --soft: #a6acb4;
+
+  --ink: light-dark(#0e1730, #f3f6fb);
+  --soft: light-dark(#4a5670, #a9b6c9);
+  --line: light-dark(rgb(14 35 80 / 0.16), rgb(255 255 255 / 0.15));
+
+  --page: light-dark(#f6f8fc, #0a0f1f);
+  --page-middle: light-dark(#dce6f6, #11244e);
+  --page-end: light-dark(#d0e8e6, #0a3a42);
+
+  --raised: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.09));
+  --raised-end: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.04));
+
+  --accent: light-dark(#1d4fd0, #8db4ff);
+  --accent-end: light-dark(#067a70, #6fe3cf);
+  --on-accent: light-dark(#ffffff, #0a1020);
 }
 
-@media (prefers-color-scheme: light), print {
+/* The button in the header sets this, and public/theme.js on the next visit. */
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+@media print {
   :root {
     color-scheme: light;
-    --page: #fff;
-    --raised: #f4f5f6;
-    --line: #d9dce0;
-    --ink: #15181b;
-    --soft: #5a616a;
   }
 }
 

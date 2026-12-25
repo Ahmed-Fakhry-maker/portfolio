@@ -14,9 +14,11 @@ export default function App() {
       <main>
         <Opening />
         <Projects />
-        <Skills />
-        <Background />
-        <Contact />
+        <div className="rest">
+          <Skills />
+          <Background />
+          <Contact />
+        </div>
       </main>
     </div>
   )

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 
-const MOVING = '.band, .skills, .background, .contact'
+const MOVING = '.band, .rest'
 const SLIDE = { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)' }
 
 const topOf = (el: Element) => el.getBoundingClientRect().top

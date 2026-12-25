@@ -1,6 +1,7 @@
 .band {
   position: relative;
-  background: var(--band);
+  /* Straight from left to right, so an open and a closed band match while they slide. */
+  background: linear-gradient(90deg, var(--band), var(--band-end));
   color: #fff;
   print-color-adjust: exact;
 }

@@ -1,0 +1,38 @@
+.theme {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 0 36px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.theme:hover {
+  border-color: currentColor;
+}
+.theme svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@container page (width < 1100px) {
+  .theme {
+    margin-left: auto;
+  }
+}
+@media print, (scripting: none) {
+  .theme {
+    display: none;
+  }
+}

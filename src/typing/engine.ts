@@ -33,6 +33,8 @@ type Job = {
 /** Where a step starts on the screen. Nowhere, for a line that only phones or only desktops have. */
 const place = ({ range, node }: Step): DOMRect | undefined => (range ?? node).getClientRects()[0]
 
+const inGradient = ({ node }: Line) => node.parentElement!.matches('.gradient')
+
 /** Starts the typing. The returned function ends it and leaves the whole text in place. */
 export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
   const untyped = new Highlight()
@@ -65,7 +67,9 @@ export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
         const range = new Range()
         range.selectNodeContents(node)
         untyped.add(range)
-        steps.push({ node, range, letters: node.data.trimEnd().length })
+        const line = { node, range, letters: node.data.trimEnd().length }
+        if (inGradient(line)) cut(line, 0)
+        steps.push(line)
       } else if (node instanceof Element && node.matches('.button, svg')) {
         node.classList.add('waiting')
         steps.push({ node, letters: 1 })
@@ -92,8 +96,19 @@ export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
     if (running.size) next ||= requestAnimationFrame(frame)
   }
 
+  /** A highlight can't hide words that are cut out of a gradient, so those are covered from the right. */
+  function cut({ node, letters: all }: Line, letters: number) {
+    const words = node.parentElement!
+    if (letters === all) return words.style.removeProperty('--untyped')
+    letter.setStart(node, 0)
+    letter.setEnd(node, letters)
+    const left = words.getBoundingClientRect().right - letter.getBoundingClientRect().right
+    words.style.setProperty('--untyped', letters ? `${left}px` : '100%')
+  }
+
   function show(step: Step, letters = step.letters) {
     if (!step.range) return step.node.classList.remove('waiting')
+    if (inGradient(step)) cut(step, letters)
     untyped.delete(step.range)
     if (letters === step.letters) return
     step.range.setStart(step.node, letters)

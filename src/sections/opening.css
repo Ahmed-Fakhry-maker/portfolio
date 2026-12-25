@@ -1,7 +1,15 @@
 .opening {
+  position: relative;
   padding-block: 56px 88px;
 }
-
+/* The header stands on the same gradient. */
+.opening::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -88px 0 0;
+  background: linear-gradient(115deg, var(--page), var(--page-middle), var(--page-end));
+}
 .words {
   grid-column: span 2;
   display: flex;
@@ -9,76 +17,85 @@
   justify-content: space-between;
   gap: 28px;
 }
-
 h1 {
   font-size: clamp(38px, 5.6cqi, 80px);
   font-weight: 600;
   line-height: 1.075;
   letter-spacing: -0.038em;
 }
-
 h1 span {
   display: block;
   text-box: trim-both cap alphabetic;
 }
-
-h1 span + span {
+h1 .gradient {
   margin-top: 0.35em;
-  color: var(--soft);
+  color: var(--accent);
 }
-
 .words .lead {
   margin-top: 40px;
 }
+.place {
+  display: none;
+  margin-top: 28px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+/* The words are cut out of the gradient. The padding makes room for the tail of the p. */
+@media screen and (forced-colors: none) {
+  h1 .gradient {
+    width: fit-content;
+    margin-bottom: -0.25em;
+    padding-bottom: 0.25em;
+    background: linear-gradient(90deg, var(--accent), var(--accent-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
 
 /* The introduction gets the whole width, and the card goes under it. */
+@container page (width < 1100px) {
+  .place {
+    display: block;
+  }
+}
 @container page (700px <= width < 1100px) {
   .opening {
     row-gap: 56px;
     padding-bottom: 72px;
   }
-
   .opening > * {
     grid-column: 1 / -1;
   }
-
   .words {
     gap: 40px;
   }
-
   h1 {
     font-size: clamp(56px, 8cqi, 80px);
   }
 }
-
 @container page (width < 700px) {
   .opening {
     row-gap: 48px;
     padding-block: 36px 56px;
   }
-
+  .opening::before {
+    top: -64px;
+  }
   .words {
     gap: 32px;
   }
-
   h1 {
     font-size: clamp(28px, 9.75cqi, 38px);
     line-height: 43px;
     letter-spacing: -0.035em;
   }
-
-  h1 span + span {
+  h1 .gradient {
     margin-top: 16px;
   }
-
   .words .lead {
     margin-top: 28px;
-  }
-
-  .place {
-    margin-top: 28px;
-    color: var(--soft);
-    text-wrap: balance;
   }
 }
 
@@ -87,8 +104,7 @@ h1 span + span {
   .words h1 {
     margin-block: calc((0.727em - 1lh) / 2);
   }
-
-  .words h1 span + span {
+  .words h1 .gradient {
     margin-top: 0;
   }
 }

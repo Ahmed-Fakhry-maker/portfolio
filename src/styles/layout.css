@@ -1,7 +1,14 @@
 /* Every section measures this element: under 700px is a phone, under 1100px a tablet. */
 .page {
   container: page / inline-size;
+  isolation: isolate;
   overflow: clip;
+}
+
+/* Everything below the projects slides as one piece and covers the bands. */
+.rest {
+  position: relative;
+  background: linear-gradient(245deg, var(--page-end), var(--page-middle), var(--page));
 }
 
 .wrap {
