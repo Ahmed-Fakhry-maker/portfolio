@@ -1,0 +1,53 @@
+.contact {
+  position: relative;
+  padding-block: 112px 120px;
+  background: var(--page);
+}
+
+.contact > h2 {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: -0.025em;
+}
+
+.contact > div {
+  grid-column: span 2;
+  padding-top: 4px;
+}
+
+.contact .links {
+  margin-top: 28px;
+}
+
+@container page (700px <= width < 1100px) {
+  .contact {
+    row-gap: 20px;
+    padding-block: 88px 96px;
+  }
+
+  .contact > :is(h2, div) {
+    grid-column: 1 / -1;
+  }
+}
+
+@container page (width < 700px) {
+  .contact {
+    row-gap: 20px;
+    padding-block: 72px;
+  }
+
+  .contact > h2 {
+    font-size: 27px;
+    line-height: 34px;
+    letter-spacing: -0.022em;
+  }
+
+  .contact > div {
+    padding-top: 0;
+  }
+
+  .contact .links {
+    margin-top: 20px;
+  }
+}

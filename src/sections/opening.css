@@ -1,0 +1,94 @@
+.opening {
+  padding-block: 56px 88px;
+}
+
+.words {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+h1 {
+  font-size: clamp(38px, 5.6cqi, 80px);
+  font-weight: 600;
+  line-height: 1.075;
+  letter-spacing: -0.038em;
+}
+
+h1 span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+h1 span + span {
+  margin-top: 0.35em;
+  color: var(--soft);
+}
+
+.words .lead {
+  margin-top: 40px;
+}
+
+/* The introduction gets the whole width, and the card goes under it. */
+@container page (700px <= width < 1100px) {
+  .opening {
+    row-gap: 56px;
+    padding-bottom: 72px;
+  }
+
+  .opening > * {
+    grid-column: 1 / -1;
+  }
+
+  .words {
+    gap: 40px;
+  }
+
+  h1 {
+    font-size: clamp(56px, 8cqi, 80px);
+  }
+}
+
+@container page (width < 700px) {
+  .opening {
+    row-gap: 48px;
+    padding-block: 36px 56px;
+  }
+
+  .words {
+    gap: 32px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 9.75cqi, 38px);
+    line-height: 43px;
+    letter-spacing: -0.035em;
+  }
+
+  h1 span + span {
+    margin-top: 16px;
+  }
+
+  .words .lead {
+    margin-top: 28px;
+  }
+
+  .place {
+    margin-top: 28px;
+    color: var(--soft);
+    text-wrap: balance;
+  }
+}
+
+/* Firefox doesn't trim the space around the capitals yet, so the lines are pulled together here. */
+@supports not (text-box: trim-both cap alphabetic) {
+  .words h1 {
+    margin-block: calc((0.727em - 1lh) / 2);
+  }
+
+  .words h1 span + span {
+    margin-top: 0;
+  }
+}

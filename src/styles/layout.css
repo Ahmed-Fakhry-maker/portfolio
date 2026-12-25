@@ -1,0 +1,37 @@
+/* Every section measures this element: under 700px is a phone, under 1100px a tablet. */
+.page {
+  container: page / inline-size;
+  overflow: clip;
+}
+
+.wrap {
+  padding-inline: max(clamp(48px, 10cqi - 64px, 80px), (100cqi - 1280px) / 2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.on-phone {
+  display: none;
+}
+
+@container page (width < 700px) {
+  .wrap {
+    padding-inline: 20px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid > * {
+    grid-column: auto !important;
+  }
+
+  .on-phone {
+    display: block;
+  }
+}

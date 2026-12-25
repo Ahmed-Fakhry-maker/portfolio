@@ -1,0 +1,83 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 10px;
+  padding: 28px 32px 20px;
+  background: var(--raised);
+}
+
+.card .head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--soft);
+}
+
+.card .head strong {
+  color: var(--ink);
+}
+
+.card :is(h2, h3) {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.018em;
+}
+
+.card .role {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.card .details {
+  margin-top: 8px;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+
+.card dt {
+  color: var(--soft);
+}
+
+.card :is(.head strong, dd) {
+  text-align: right;
+}
+
+.card .more {
+  margin-top: auto;
+  padding-bottom: 12px;
+  font-weight: 600;
+}
+
+.card .more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card .more a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+@container page (1100px <= width < 1280px) {
+  .card {
+    padding-inline: 24px;
+  }
+}
+
+@container page (width < 700px) {
+  .card {
+    padding: 24px 24px 16px;
+  }
+}

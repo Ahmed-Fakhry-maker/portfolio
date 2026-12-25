@@ -1,0 +1,224 @@
+.band {
+  position: relative;
+  background: var(--band);
+  color: #fff;
+  print-color-adjust: exact;
+}
+
+/* While bands slide, each one keeps its colour below it until the next one covers it. */
+.sliding .band::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 700px;
+  background: inherit;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: calc((100% - 48px) / 3) minmax(0, 1fr) 20px;
+  align-items: center;
+  column-gap: 24px;
+  width: 100%;
+  min-height: 116px;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row[aria-expanded='false']:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.row:focus-visible {
+  outline-offset: -5px;
+}
+
+.name {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: -0.025em;
+}
+
+.what {
+  display: block;
+  font-weight: 600;
+}
+
+/* 84% white has a contrast of 4.6 on FrameLab's green, the lightest band. */
+.tools {
+  color: rgb(255 255 255 / 0.84);
+}
+
+.row .tools {
+  display: block;
+}
+
+.sign {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  inset: 9px 0;
+  background: currentColor;
+}
+
+.sign::after {
+  rotate: 90deg;
+  transition: rotate 0.3s;
+}
+
+[aria-expanded='true'] .sign::after {
+  rotate: 0deg;
+}
+
+.panel {
+  padding-top: 8px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.facts {
+  padding-right: 48px;
+}
+
+.facts ul {
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+  padding-block: 16px;
+}
+
+.facts li:last-child {
+  border-bottom: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.facts .links {
+  margin-top: 32px;
+}
+
+.band .button {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.band .button:hover {
+  border-color: #fff;
+}
+
+.band .button.fill {
+  background: #fff;
+  color: var(--band);
+}
+
+.panel img {
+  grid-column: span 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px 10px 0 0;
+}
+
+@container page (700px <= width < 1100px) {
+  .row {
+    grid-template-columns: 240px minmax(0, 1fr) 20px;
+    min-height: 104px;
+    padding-block: 20px;
+  }
+
+  .name {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .panel {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .facts {
+    padding: 0 0 36px;
+  }
+
+  /* As tall as the facts beside it, and cut off on the right where it has to be. */
+  .panel img {
+    grid-column: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+}
+
+@container page (width < 700px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    align-items: start;
+    column-gap: 20px;
+    min-height: 0;
+    padding-block: 24px;
+  }
+
+  .name {
+    font-size: 27px;
+    line-height: 34px;
+    letter-spacing: -0.022em;
+  }
+
+  .about {
+    grid-area: 2 / 1;
+    margin-top: 4px;
+  }
+
+  .what {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .row .tools {
+    display: none;
+  }
+
+  .sign {
+    grid-area: 1 / 2;
+    margin-top: 8px;
+  }
+
+  .panel {
+    row-gap: 24px;
+    padding-top: 0;
+  }
+
+  .facts {
+    padding-right: 0;
+  }
+
+  .facts ul {
+    margin-top: 24px;
+  }
+
+  .facts li {
+    padding-block: 12px;
+  }
+
+  .facts .links {
+    margin-top: 24px;
+  }
+
+  .panel img {
+    border-radius: 8px 8px 0 0;
+  }
+}

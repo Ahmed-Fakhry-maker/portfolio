@@ -1,0 +1,23 @@
+import { Background } from './sections/Background.tsx'
+import { Contact } from './sections/Contact.tsx'
+import { Header } from './sections/Header.tsx'
+import { Opening } from './sections/Opening.tsx'
+import { Projects } from './sections/projects/Projects.tsx'
+import { Skills } from './sections/Skills.tsx'
+import { useTyping } from './typing/useTyping.ts'
+
+export default function App() {
+  useTyping()
+  return (
+    <div className="page">
+      <Header />
+      <main>
+        <Opening />
+        <Projects />
+        <Skills />
+        <Background />
+        <Contact />
+      </main>
+    </div>
+  )
+}

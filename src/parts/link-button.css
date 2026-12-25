@@ -1,0 +1,39 @@
+.links {
+  display: flex;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding-inline: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s,
+    opacity 0.15s;
+}
+
+.button:hover {
+  border-color: currentColor;
+}
+
+.button.fill {
+  border: 0;
+  background: var(--ink);
+  color: var(--page);
+}
+
+.button.fill:hover {
+  opacity: 0.88;
+}
+
+@container page (width < 700px) {
+  .links {
+    gap: 8px;
+  }
+}
