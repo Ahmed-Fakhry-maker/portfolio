@@ -26,6 +26,12 @@
   stroke-linejoin: round;
 }
 
+/* Chosen here, so the right one shows before the scripts run */
+[data-theme='dark'] .theme .moon,
+[data-theme='light'] .theme .sun {
+  display: none;
+}
+
 @container page (width < 1100px) {
   .theme {
     margin-left: auto;

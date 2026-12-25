@@ -35,6 +35,8 @@ test('the chosen colours are there before the page scripts run', async ({ browse
   await page.route('**/assets/*.js', (route) => route.abort())
   await visitIn(page, 'light')
   await expectColour(page, LIGHT)
+  await expect(page.locator('.theme .moon')).toBeVisible()
+  await expect(page.locator('.theme .sun')).toBeHidden()
   await page.close()
 })
 

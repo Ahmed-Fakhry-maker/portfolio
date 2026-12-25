@@ -27,7 +27,8 @@ export function ThemeButton() {
       onClick={() => choose(other)}
     >
       <svg viewBox="0 0 20 20" aria-hidden="true">
-        <path d={theme === 'dark' ? SUN : MOON} />
+        <path className="sun" d={SUN} />
+        <path className="moon" d={MOON} />
       </svg>
     </button>
   )

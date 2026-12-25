@@ -134,18 +134,25 @@ const WITHOUT_WORDS = `
   .page .gradient { background: none !important; }
   .page :is(svg, .sign) { visibility: hidden; }`
 
-for (const theme of ['dark', 'light'] as const) {
-  for (const width of [390, 768, 1440]) {
-    test(`every text is easy to read on the ${theme} gradients at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 })
-      await visitIn(page, theme)
-      await openEach(page, async (name) => {
-        const texts = await page.evaluate(readTexts)
-        expect(texts.length).toBeGreaterThan(60)
-        const picture = await page.screenshot({ fullPage: true, style: WITHOUT_WORDS })
-        const seen = { picture: picture.toString('base64'), texts }
-        expect(await page.evaluate(tooFaint, seen), name).toEqual([])
+test.describe(() => {
+  // The page's security policy would also stop the style and the picture that the measuring needs.
+  test.use({ bypassCSP: true })
+
+  for (const theme of ['dark', 'light'] as const) {
+    for (const width of [390, 768, 1440]) {
+      test(`every text is easy to read on the ${theme} gradients at ${width}px`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 })
+        await visitIn(page, theme)
+        await openEach(page, async (name) => {
+          const texts = await page.evaluate(readTexts)
+          expect(texts.length).toBeGreaterThan(60)
+          const picture = await page.screenshot({ fullPage: true, style: WITHOUT_WORDS })
+          const seen = { picture: picture.toString('base64'), texts }
+          expect(await page.evaluate(tooFaint, seen), name).toEqual([])
+        })
       })
-    })
+    }
   }
-}
+})

@@ -63,6 +63,27 @@ test('every picture loads, also in the projects that are still closed', async ({
   }
 })
 
+test('the tab and shared links have their title, text and pictures', async ({ page }) => {
+  await page.goto('/')
+  const read = (name: string) => page.locator(`meta[${name}]`).getAttribute('content')
+  expect(await read('property="og:title"')).toBe(await page.title())
+  expect(await read('property="og:description"')).toBe(await read('name="description"'))
+  const icons = await page
+    .locator('link[rel*=icon]')
+    .evaluateAll((all) => all.map((link) => link.getAttribute('href')!))
+  expect(icons).toHaveLength(3)
+  for (const picture of [...icons, '/share.jpg']) {
+    const response = await page.request.get(picture)
+    expect(response.headers()['content-type'], picture).toMatch(/^image/)
+  }
+})
+
+test('the page works under the security policy it has online', async ({ page }) => {
+  const response = await page.goto('/')
+  expect(response!.headers()['content-security-policy']).toContain("default-src 'none'")
+  await expect(page.locator('.band').first()).toHaveCSS('background-image', /rgb\(35, 88, 216\)/)
+})
+
 test('no phone number or email address is on the page', async ({ page }) => {
   await page.goto('/')
   expect(await page.content()).not.toMatch(/mailto:|tel:|[\w.]+@[\w-]+\.\w+|\b01\d{9}\b/)
