@@ -1,0 +1,22 @@
+import { expect, test as base } from '@playwright/test'
+
+/** Every test also fails when the browser reports an error or a warning. */
+export const test = base.extend<{ quiet: void }>({
+  quiet: [
+    async ({ page }, use) => {
+      const problems: string[] = []
+      page.on('console', (message) => {
+        if (['error', 'warning'].includes(message.type())) problems.push(message.text())
+      })
+      page.on('pageerror', (error) => problems.push(error.message))
+      await use()
+      expect(problems, 'browser console').toEqual([])
+    },
+    { auto: true },
+  ],
+})
+export { expect }
+
+export const PROJECTS = ['Mavora', 'Perch', 'FrameLab', 'Paylane', 'Ummah Academy']
+/** For tests where nothing has to move. */
+export const still = { contextOptions: { reducedMotion: 'reduce' as const } }

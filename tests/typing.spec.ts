@@ -1,0 +1,101 @@
+import type { Page } from '@playwright/test'
+import { expect, still, test } from './page.ts'
+
+/** The words that aren't typed yet, without closed projects: on the whole page, or on the screen. */
+const untyped = (page: Page, where: 'anywhere' | 'on screen') =>
+  page.evaluate((where) => {
+    const ranges = [...(CSS.highlights.get('untyped') ?? [])] as Range[]
+    const seen = (el: Range | Element) => {
+      const box = el.getClientRects()[0]
+      return box && (where === 'anywhere' || (box.top < innerHeight && box.bottom > 0))
+    }
+    return [
+      ...ranges.filter((range) => seen(range)).map((range) => range.toString()),
+      ...[...document.querySelectorAll('.waiting')]
+        .filter((el) => seen(el))
+        .map((el) => el.tagName),
+    ]
+  }, where)
+const typed = (page: Page) =>
+  expect.poll(() => untyped(page, 'on screen'), { timeout: 8000, intervals: [50] }).toEqual([])
+
+test('the first screen types itself quickly, and nothing moves', async ({ page }) => {
+  await page.goto('/')
+  expect((await untyped(page, 'anywhere')).length).toBeGreaterThan(40)
+  await typed(page)
+  expect(await page.evaluate(() => performance.now())).toBeLessThan(4000)
+  const moved = await page.evaluate(async () => {
+    const shifts: number[] = []
+    new PerformanceObserver((list) => {
+      for (const shift of list.getEntries())
+        shifts.push((shift as unknown as { value: number }).value)
+    }).observe({ type: 'layout-shift', buffered: true })
+    await new Promise((done) => setTimeout(done, 100))
+    return shifts.reduce((sum, value) => sum + value, 0)
+  })
+  expect(moved).toBeLessThan(0.01)
+})
+
+test('each part waits until it is reached, and no line on the screen stays blank', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await typed(page)
+  expect(await untyped(page, 'anywhere')).toContain('Contact')
+  const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+  for (let y = 0; y < end + 500; y += 500) {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y)
+    await typed(page)
+  }
+  expect(await untyped(page, 'anywhere')).toEqual([])
+  await expect(page.locator('.caret')).toHaveCount(0)
+})
+
+test('a project types its facts when it opens, and never twice', async ({ page }) => {
+  await page.goto('/')
+  await typed(page)
+  const row = page.getByRole('button', { name: /^Perch/ })
+  await row.click()
+  expect((await untyped(page, 'anywhere')).join()).toContain('17,000 lines')
+  await typed(page)
+  await row.click()
+  await row.click()
+  expect(await untyped(page, 'on screen')).toEqual([])
+})
+
+test('a part is complete at once when the keyboard reaches it', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.words .button').first().focus()
+  const left = await page.evaluate(() => {
+    const words = document.querySelector('.words')!
+    const ranges = [...(CSS.highlights.get('untyped') ?? [])] as Range[]
+    return ranges.filter((range) => words.contains(range.startContainer)).length
+  })
+  expect(left).toBe(0)
+  await expect(page.locator('.words .waiting')).toHaveCount(0)
+})
+
+test('paper gets the whole text, also in the middle of typing', async ({ page }) => {
+  await page.goto('/')
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('.contact .button').first()).toHaveCSS('opacity', '1')
+  for (const caret of await page.locator('.caret').all()) await expect(caret).toBeHidden()
+})
+
+test('if the scripts never arrive, the text appears by itself', async ({ browser }) => {
+  const page = await browser.newPage()
+  await page.route('**/*.js', (route) => route.abort())
+  await page.goto('/')
+  await expect(page.locator('h1')).toBeHidden()
+  await expect(page.locator('h1')).toBeVisible({ timeout: 5000 })
+  await page.close()
+})
+
+test.describe('with animations turned off', () => {
+  test.use(still)
+  test('the whole text is there at once', async ({ page }) => {
+    await page.goto('/')
+    expect(await untyped(page, 'anywhere')).toEqual([])
+    await expect(page.locator('.caret')).toHaveCount(0)
+  })
+})
