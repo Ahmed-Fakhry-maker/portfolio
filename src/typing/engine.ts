@@ -124,6 +124,14 @@ export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
     jobs.delete(job.part)
   }
 
+  function inViewAfter({ steps, at }: Job) {
+    for (let i = at + 1; i < steps.length; i++) {
+      const box = place(steps[i])
+      if (box && box.top < innerHeight) return true
+    }
+    return false
+  }
+
   function write(job: Job, passed: number) {
     job.time += passed
     job.held = false
@@ -133,7 +141,8 @@ export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
       if (box) {
         if (!step.pace) {
           // The typing never runs ahead of the reader: a line waits until it comes into view.
-          job.held = box.top >= innerHeight
+          // Unless a later one is in view already, like a card's label above its icon.
+          job.held = box.top >= innerHeight && !inViewAfter(job)
           if (job.held) {
             job.time = 0
             return
