@@ -9,7 +9,9 @@ export function Header() {
       <a className="skip" href="#projects">
         Skip to projects
       </a>
-      <p>{profile.place}</p>
+      <a className="logo" href="#about" title={profile.name} aria-label={profile.name}>
+        <img src="/icon.svg" alt="" width="36" height="36" />
+      </a>
       <Nav />
       <ThemeButton />
     </header>

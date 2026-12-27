@@ -18,16 +18,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
 test('the button changes the colours, and the browser remembers them', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Switch to light colours' }).click()
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
   await expectColour(page, LIGHT)
   await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#F6F8FC')
   await page.reload()
   await expectColour(page, LIGHT)
-  await page.getByRole('button', { name: 'Switch to dark colours' }).press('Enter')
+  await page.getByRole('button', { name: 'Switch to dark mode' }).press('Enter')
   await expectColour(page, DARK)
   await page.reload()
   await expectColour(page, DARK)
-  await expect(page.getByRole('button', { name: 'Switch to light colours' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible()
 })
 
 test('the chosen colours are there before the page scripts run', async ({ browser }) => {
@@ -49,7 +49,7 @@ test('the button also works in a browser that keeps nothing', async ({ page }) =
     })
   })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Switch to light colours' }).click()
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
   await expectColour(page, LIGHT)
 })
 

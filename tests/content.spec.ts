@@ -5,7 +5,7 @@ test.use(still)
 
 test('the page introduces a software developer', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveTitle('Ahmed Fakhry, Software Developer')
+  await expect(page).toHaveTitle("Ahmed Fakhry's Portfolio")
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Ahmed Fakhry Software Developer',
   )

@@ -12,7 +12,7 @@ const BAR = { dark: '#0A0F1F', light: '#F6F8FC' }
 export function ThemeButton() {
   const [theme, choose] = useTheme()
   const other = theme === 'dark' ? 'light' : 'dark'
-  const label = `Switch to ${other} colours`
+  const label = `Switch to ${other} mode`
 
   useEffect(() => {
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', BAR[theme])

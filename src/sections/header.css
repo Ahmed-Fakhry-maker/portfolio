@@ -6,8 +6,18 @@
   align-items: center;
   height: var(--bar);
 }
-.header p {
-  color: var(--soft);
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -4px;
+  border-radius: 10px;
+}
+.logo img {
+  width: 36px;
+  height: 36px;
 }
 
 /* The bar is clear over the introduction and frosts over once the page scrolls under it. */
@@ -45,15 +55,26 @@
   pointer-events: none;
 }
 
-/* The links go to the left and the button to the right. The place moves into the introduction. */
+/* The links follow the logo and the button goes to the right. */
 @container page (width < 1100px) {
-  .header p {
-    display: none;
+  .header .theme {
+    margin-left: auto;
   }
 }
 @container page (width < 700px) {
   .skip {
     top: 8px;
+  }
+}
+/* The smallest phones: the logo shrinks a little so the five links and the button still fit. */
+@container page (width < 360px) {
+  .logo {
+    width: 36px;
+    margin-left: 0;
+  }
+  .logo img {
+    width: 32px;
+    height: 32px;
   }
 }
 
