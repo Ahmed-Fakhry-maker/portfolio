@@ -119,11 +119,12 @@ export const projects: Project[] = [
   {
     id: 'ummah',
     name: 'Ummah Academy',
-    what: 'Website and learning portal for an online academy, in English and Arabic',
+    what: 'Website for an online academy, in English and Arabic',
     tools: 'React, TypeScript, Express, PostgreSQL',
     facts: [
-      'Accounts, booking and messages',
+      'Phase I: lessons, prices and free trial booking',
       'Chatbot in English and Arabic',
+      'Accounts and messages come in phase II',
     ],
     // Its code is in a private repository.
     links: [{ label: 'Live site', url: 'https://ummah-academy-blue.vercel.app/' }],
