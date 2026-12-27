@@ -1,5 +1,5 @@
 import { gzipSync } from 'node:zlib'
-import { expect, still, test } from './page.ts'
+import { expect, PROJECTS, still, test } from './page.ts'
 
 test.use(still)
 
@@ -39,6 +39,8 @@ test('every link leads to the right place', async ({ page }) => {
     'https://simple-managementsystem.vercel.app/',
     `${github}/Simple-Management-System`,
     'https://ummah-academy-blue.vercel.app/',
+    'https://cinema-gate.vercel.app/',
+    `${github}/Cinema-Gate`,
     `${linkedin}details/certifications/`,
     `${linkedin}details/certifications/`,
     linkedin,
@@ -56,7 +58,7 @@ test('every link leads to the right place', async ({ page }) => {
 
 test('every picture loads, also in the projects that are still closed', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.panel img')).toHaveCount(5)
+  await expect(page.locator('.panel img')).toHaveCount(PROJECTS.length)
   for (const picture of await page.locator('.panel img').all()) {
     await expect(picture).toHaveAttribute('alt', /\w+/)
     await expect
@@ -113,7 +115,7 @@ test('screen readers get the headings and the table', async ({ page }) => {
   await page.goto('/')
   const headings = page.getByRole('heading')
   expect(await headings.evaluateAll((all) => all.map((h) => Number(h.tagName[1])))).toEqual([
-    1, 2, 2, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 2,
+    1, 2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 2,
   ])
   const table = page.getByRole('table', { name: 'Skills' })
   await expect(table.getByRole('columnheader')).toHaveText(['Area', 'Tools', 'Used in'])

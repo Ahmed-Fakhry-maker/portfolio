@@ -1,3 +1,5 @@
+import cinemaGateSmall from '../assets/projects/cinema-gate-small.webp'
+import cinemaGate from '../assets/projects/cinema-gate.webp'
 import framelabSmall from '../assets/projects/framelab-small.webp'
 import framelab from '../assets/projects/framelab.webp'
 import mavoraSmall from '../assets/projects/mavora-small.webp'
@@ -130,6 +132,28 @@ export const projects: Project[] = [
       width: 1690,
       height: 1056,
       alt: "Ummah Academy's home page, offering Quran, Tajweed, Ijazah and Arabic lessons",
+    },
+  },
+  {
+    id: 'cinema-gate',
+    name: 'Cinema Gate',
+    what: 'Site where members rate and review films, with details from TMDB',
+    tools: 'React, TypeScript, Express, Firebase',
+    facts: [
+      'Reviews with spoilers and helpful votes',
+      'Chatbot for the top films in each genre',
+      'Public member pages and moderation',
+    ],
+    links: [
+      { label: 'Live site', url: 'https://cinema-gate.vercel.app/' },
+      { label: 'Code', url: `${github}/Cinema-Gate` },
+    ],
+    picture: {
+      large: cinemaGate,
+      small: cinemaGateSmall,
+      width: 1690,
+      height: 1056,
+      alt: "Cinema Gate's home page, with a film search and the ten top rated films on TMDB",
     },
   },
 ]

@@ -2,12 +2,12 @@ export const skills = [
   {
     area: 'Front end',
     tools: 'React, TypeScript, Tailwind CSS',
-    usedIn: 'FrameLab, Ummah Academy',
+    usedIn: 'FrameLab, Ummah Academy, Cinema Gate',
   },
   {
     area: 'Back end',
     tools: 'Node.js, JavaScript, Express, Firebase',
-    usedIn: 'Mavora, Paylane, Ummah Academy',
+    usedIn: 'Mavora, Paylane, Ummah Academy, Cinema Gate',
   },
   {
     area: 'Databases',
@@ -18,7 +18,7 @@ export const skills = [
   {
     area: 'Testing',
     tools: 'Playwright, GitHub Actions',
-    usedIn: 'Mavora, FrameLab, Ummah Academy',
+    usedIn: 'Mavora, FrameLab, Ummah Academy, Cinema Gate',
   },
   { area: 'Oracle', tools: 'APEX, E-Business Suite', usedIn: 'Esperti' },
 ]
