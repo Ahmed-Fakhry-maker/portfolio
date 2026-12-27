@@ -7,7 +7,8 @@ type Props = {
   title: string
   heading?: 'h2' | 'h3'
   role?: string
-  details: ReactNode
+  details?: ReactNode
+  list?: string[]
   children: ReactNode
 }
 
@@ -18,6 +19,7 @@ export function Card({
   heading: Heading = 'h3',
   role,
   details,
+  list,
   children,
 }: Props) {
   return (
@@ -28,7 +30,14 @@ export function Card({
       <div>
         <Heading>{title}</Heading>
         {role && <p className="role">{role}</p>}
-        <p className="details">{details}</p>
+        {details && <p className="details">{details}</p>}
+        {list && (
+          <ul className="details list">
+            {list.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
       </div>
       {children}
     </article>

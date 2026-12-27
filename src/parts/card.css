@@ -10,8 +10,10 @@
 
 .card .head {
   display: flex;
+  flex-wrap: wrap; /* on a narrow card the value moves below the label whole */
   justify-content: space-between;
-  gap: 12px;
+  gap: 0 12px;
+  white-space: nowrap;
   color: var(--soft);
 }
 
@@ -35,6 +37,16 @@
   margin-top: 8px;
   color: var(--soft);
   text-wrap: pretty;
+}
+
+.card .list {
+  display: grid;
+  gap: 4px;
+  padding-left: 20px;
+}
+
+.card .list li::marker {
+  color: var(--soft);
 }
 
 .card dl > div {

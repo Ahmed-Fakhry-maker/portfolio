@@ -23,13 +23,34 @@ export const paper = {
   publisher: 'Springer',
   part: 'Co-author, 2025',
   title:
-    'A Systematic Literature Review of Optimization Algorithms for the University Course Timetabling Problem.',
+    'A Systematic Literature Review of Optimization Algorithms for the University Course Timetabling Problem',
   url: 'https://doi.org/10.1007/978-981-96-5013-2_11',
 }
 
+/** The two companies with the most certificates on LinkedIn, newest first. */
 export const certificates = {
-  count: '21',
-  from: 'HackerRank and Oracle',
-  best: ['Problem Solving (Intermediate)', 'SQL (Advanced)', 'APEX Cloud Developer Professional'],
+  total: 21,
   url: `${linkedin}details/certifications/`,
+  groups: [
+    {
+      company: 'Oracle',
+      names: [
+        'Fusion AI Agent Studio Foundations Associate',
+        'Redwood Application 2025 Certified Developer Associate',
+        'APEX Cloud Developer Certified Professional',
+        'Cloud Infrastructure 2025 AI Foundations Associate',
+        'Cloud Infrastructure 2025 Foundations Associate',
+      ],
+    },
+    {
+      company: 'HackerRank',
+      names: [
+        'Problem Solving (Intermediate)',
+        'Problem Solving (Basic)',
+        'SQL (Advanced)',
+        'SQL (Intermediate)',
+        'SQL (Basic)',
+      ],
+    },
+  ],
 }
