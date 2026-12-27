@@ -6,6 +6,8 @@
   padding: 28px 32px 20px;
   background: linear-gradient(135deg, var(--raised), var(--raised-end));
   box-shadow: inset 0 0 0 1px var(--line);
+  /* Frosted glass: the moving map behind shows only as a soft haze, so the words stay easy to read. */
+  backdrop-filter: blur(14px);
 }
 
 .card .head {

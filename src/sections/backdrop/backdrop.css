@@ -17,25 +17,6 @@
   animation: backdrop-in 1.6s ease-out backwards;
 }
 
-/* Fine film grain over the picture, as in a photograph. It fades in with the map and isn't faded out at the
-   bottom. */
-.backdrop .grain {
-  mask-image: none;
-  mix-blend-mode: soft-light;
-  opacity: 0.22;
-}
-[data-theme='light'] .backdrop .grain {
-  opacity: 0.3;
-}
-
-/* A soft shade behind the words keeps them clear. The edges stay as bright as the middle. */
-.backdrop::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 70% at 22% 55%, color-mix(in srgb, var(--page) 50%, transparent), transparent 70%);
-}
-
 @keyframes backdrop-in {
   from {
     opacity: 0;
