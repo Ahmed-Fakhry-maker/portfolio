@@ -7,7 +7,7 @@ import './opening.css'
 
 export function Opening() {
   return (
-    <section className="opening wrap grid">
+    <section className="opening wrap grid" id="about" aria-label="About">
       <Backdrop />
       <div className="words">
         <div>

@@ -6,12 +6,21 @@ const band = (page: Page, name: string) =>
 const open = (page: Page) => page.locator('.row[aria-expanded=true] .name')
 const settled = (page: Page) => page.waitForFunction(() => document.getAnimations().length === 0)
 
-/** Where the band of a project is on the screen, and whether the page is scrolled as far as it goes. */
+/**
+ * Where the band of a project is in the screen below the bar, and whether the page is scrolled as
+ * far as it goes.
+ */
 const placeOf = (row: Locator) =>
   row.evaluate((el) => {
+    const bar = document.querySelector('.header')!.getBoundingClientRect().height
     const { top, bottom, height } = el.closest('.band')!.getBoundingClientRect()
     const end = document.documentElement.scrollHeight - innerHeight
-    return { top, below: innerHeight - bottom, taller: height > innerHeight, atEnd: scrollY <= 0 || scrollY >= end - 1 }
+    return {
+      top: top - bar,
+      below: innerHeight - bottom,
+      taller: height > innerHeight - bar,
+      atEnd: scrollY <= 0 || scrollY >= end - 1,
+    }
   })
 
 test('one project is open at a time', async ({ page }) => {
@@ -68,7 +77,7 @@ test.describe('with animations turned off', () => {
   })
 
   // Headless Chrome skips smooth scrolling, so the middle is checked where the page jumps there.
-  // On the short phone an open project is taller than the screen, so it starts at the top instead.
+  // On the short phone an open project is taller than the screen, so it starts under the bar instead.
   const screens = {
     desktop: { width: 1440, height: 900 },
     tablet: { width: 768, height: 1024 },

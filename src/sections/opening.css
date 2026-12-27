@@ -1,13 +1,13 @@
 .opening {
   position: relative;
-  padding-block: 56px 88px;
+  padding-block: 72px 88px;
 }
 /* The header stands on the same gradient. */
 .opening::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -88px 0 0;
+  inset: calc(-1 * var(--bar)) 0 0;
   background: linear-gradient(115deg, var(--page), var(--page-middle), var(--page-end));
 }
 .words {
@@ -79,9 +79,6 @@ h1 .gradient {
   .opening {
     row-gap: 48px;
     padding-block: 36px 56px;
-  }
-  .opening::before {
-    top: -64px;
   }
   .words {
     gap: 32px;

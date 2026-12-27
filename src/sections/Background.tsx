@@ -5,7 +5,7 @@ import './background.css'
 
 export function Background() {
   return (
-    <section className="background wrap grid" aria-label="Background">
+    <section className="background wrap grid" id="background" aria-label="Background">
       <Card label="Education" value={degree.years} title={degree.title} details={degree.school}>
         <p className="more">{degree.grade}</p>
       </Card>
