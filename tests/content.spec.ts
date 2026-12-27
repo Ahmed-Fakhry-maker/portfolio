@@ -106,7 +106,7 @@ test('the CV card opens the CV, with the address of the site in it', async ({ pa
   await expect(page.locator('#contact a[href="/ahmed-fakhry-cv.pdf"]')).toHaveAttribute('target', '_blank')
   const response = await page.request.get('/ahmed-fakhry-cv.pdf')
   expect(response.headers()['content-type']).toBe('application/pdf')
-  expect((await response.body()).includes('https://ahmed-fakhry-hasan.vercel.app/')).toBe(true)
+  expect((await response.body()).includes('https://ahmedfakhryhasan.vercel.app/')).toBe(true)
 })
 
 test('screen readers get the headings and the table', async ({ page }) => {
