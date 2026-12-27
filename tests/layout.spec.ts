@@ -148,6 +148,11 @@ test.describe(() => {
       }) => {
         await page.setViewportSize({ width, height: 900 })
         await visitIn(page, theme)
+        // The bar sticks wherever the page is scrolled, but the texts are measured in page
+        // coordinates, so it stays at the top of the page here, over the introduction.
+        await page.addStyleTag({
+          content: '.header { position: relative !important } .header::before { display: none }',
+        })
         await openEach(page, async (name) => {
           const texts = await page.evaluate(readTexts)
           expect(texts.length).toBeGreaterThan(60)

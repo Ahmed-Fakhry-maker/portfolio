@@ -1,28 +1,39 @@
 .header {
-  position: relative;
+  position: sticky;
+  z-index: 20;
+  top: 0;
   display: flex;
   align-items: center;
-  height: 88px;
+  height: var(--bar);
 }
 .header p {
   color: var(--soft);
 }
-.header nav {
-  display: flex;
-  gap: 36px;
-  margin-left: auto;
+
+/* The bar is clear over the introduction and frosts over once the page scrolls under it. */
+.header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-bottom: 1px solid var(--line);
+  background: light-dark(rgb(246 248 252 / 0.78), rgb(10 15 31 / 0.72));
+  backdrop-filter: blur(14px) saturate(1.4);
 }
-.header nav a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
+@media (scripting: enabled) {
+  .header:not([data-stuck])::before {
+    opacity: 0;
+  }
+}
+.header::before {
+  transition: opacity 0.25s;
 }
 
 /* Comes into view for people who use the keyboard */
 .skip {
   position: absolute;
   z-index: 1;
-  top: 20px;
+  top: 14px;
   border-radius: 6px;
   padding: 10px 20px;
   background: var(--ink);
@@ -39,18 +50,18 @@
   .header p {
     display: none;
   }
-  .header nav {
-    margin-left: 0;
-  }
 }
 @container page (width < 700px) {
-  .header {
-    height: 64px;
-  }
-  .header nav {
-    gap: 28px;
-  }
   .skip {
     top: 8px;
+  }
+}
+
+@media print {
+  .header {
+    position: static;
+  }
+  .header::before {
+    display: none;
   }
 }

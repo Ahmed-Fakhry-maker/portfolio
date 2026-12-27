@@ -4,6 +4,13 @@
   isolation: isolate;
   overflow: clip;
 }
+/* The height of the bar at the top, which the sections scroll under. */
+.page > * {
+  --bar: 72px;
+}
+.page section[id] {
+  scroll-margin-top: var(--bar);
+}
 
 /* Everything below the projects slides as one piece and covers the bands. */
 .rest {
@@ -26,6 +33,10 @@
 }
 
 @container page (width < 700px) {
+  .page > * {
+    --bar: 64px;
+  }
+
   .wrap {
     padding-inline: 20px;
   }

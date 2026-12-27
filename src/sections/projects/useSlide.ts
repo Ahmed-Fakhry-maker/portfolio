@@ -1,14 +1,19 @@
 import { useLayoutEffect, useRef } from 'react'
+import { barHeight } from '../nav/useActive.ts'
 
 const MOVING = '.band, .rest'
 const SLIDE = { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)' }
 
 const topOf = (el: Element) => el.getBoundingClientRect().top
 
-/** Scrolls the page so the band sits in the middle of the screen, or at its top if it is taller. */
+/**
+ * Scrolls the page so the band sits in the middle of the screen below the bar, or right under the
+ * bar if it is taller.
+ */
 function centre(band: Element, behavior: ScrollBehavior) {
   const { top, height } = band.getBoundingClientRect()
-  scrollBy({ top: top - Math.max(0, (innerHeight - height) / 2), behavior })
+  const bar = barHeight()
+  scrollBy({ top: top - bar - Math.max(0, (innerHeight - bar - height) / 2), behavior })
 }
 
 /**

@@ -1,6 +1,7 @@
 import { profile } from '../content/profile.ts'
 import { ThemeButton } from '../theme/ThemeButton.tsx'
 import './header.css'
+import { Nav } from './nav/Nav.tsx'
 
 export function Header() {
   return (
@@ -9,9 +10,7 @@ export function Header() {
         Skip to projects
       </a>
       <p>{profile.place}</p>
-      <nav aria-label="Main">
-        <a href="#projects">Projects</a> <a href="#skills">Skills</a> <a href="#contact">Contact</a>
-      </nav>
+      <Nav />
       <ThemeButton />
     </header>
   )
