@@ -2,11 +2,15 @@ name: Remove Vercel's automatic address
 
 # Vercel gives every production deploy the address portfolio-ahmed-fakhry.vercel.app
 # and has no setting to stop it. The site's only public address is ahmedfakhryhasan.vercel.app,
-# so this removes the automatic one as soon as Vercel reports a production deploy ready.
+# so after each push to main this waits for Vercel's production deploy of that commit
+# and then removes the automatic address.
+# (The project doesn't send deploy events to GitHub, so this starts on the push itself.)
 # It needs a Vercel access token in the repository secret VERCEL_TOKEN.
 
 on:
-  deployment_status:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,30 +21,46 @@ concurrency:
 
 jobs:
   remove:
-    if: >-
-      github.event.deployment_status.state == 'success' &&
-      startsWith(github.event.deployment.environment, 'Production')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       ALIAS: portfolio-ahmed-fakhry.vercel.app
+      TEAM: ahmed-fakhry
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Remove the address
+      - name: Wait for the production deploy of this commit
         shell: bash
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
             echo "::error::Add a Vercel access token as the repository secret VERCEL_TOKEN."
             exit 1
           fi
+          # Up to fifteen minutes; a deploy usually takes under one.
+          for try in $(seq 1 90); do
+            state=$(curl -sf -H "Authorization: Bearer $VERCEL_TOKEN" \
+              "https://api.vercel.com/v6/deployments?app=portfolio&target=production&limit=20&slug=$TEAM" \
+              | jq -r --arg sha "$GITHUB_SHA" \
+                '[.deployments[] | select(.meta.githubCommitSha == $sha)][0].readyState // "NOT_FOUND"')
+            echo "Deploy of ${GITHUB_SHA:0:7}: $state"
+            case "$state" in
+              READY) exit 0 ;;
+              ERROR|CANCELED) echo "Nothing went live, so nothing to remove."; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0 ;;
+            esac
+            sleep 10
+          done
+          echo "::warning::No ready deploy of this commit after fifteen minutes; removing the address anyway."
+      - name: Remove the address
+        if: env.SKIP != '1'
+        shell: bash
+        run: |
           npm install --global vercel@latest --silent
-          # Vercel can attach the address a little after it reports the deploy ready,
+          # Vercel can attach the address a little after the deploy is ready,
           # so keep trying for about two minutes.
-          for try in 1 2 3 4 5 6 7 8 9 10 11 12; do
-            if vercel alias rm "$ALIAS" --confirm-name "$ALIAS" --scope ahmed-fakhry --token "$VERCEL_TOKEN"; then
+          for try in $(seq 1 12); do
+            if vercel alias rm "$ALIAS" --confirm-name "$ALIAS" --scope "$TEAM" --token "$VERCEL_TOKEN"; then
               echo "Removed $ALIAS."
               exit 0
             fi
