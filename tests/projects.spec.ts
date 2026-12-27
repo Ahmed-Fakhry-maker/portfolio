@@ -68,16 +68,30 @@ test.describe('with animations turned off', () => {
   })
 
   // Headless Chrome skips smooth scrolling, so the middle is checked where the page jumps there.
-  test('an opened project moves to the middle of the screen', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'load' })
-    for (const name of [...PROJECTS.slice(1).reverse(), 'Mavora']) {
-      const row = band(page, name)
-      await row.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
-      await row.click()
-      const { top, below, taller, atEnd } = await placeOf(row)
-      if (atEnd) continue
-      if (taller) expect(Math.abs(top), name).toBeLessThan(1.5)
-      else expect(Math.abs(top - below), name).toBeLessThan(1.5)
-    }
-  })
+  // On the short phone an open project is taller than the screen, so it starts at the top instead.
+  const screens = {
+    desktop: { width: 1440, height: 900 },
+    tablet: { width: 768, height: 1024 },
+    'tablet on its side': { width: 1024, height: 768 },
+    phone: { width: 375, height: 812 },
+    'short phone': { width: 375, height: 667 },
+  }
+  for (const [screen, viewport] of Object.entries(screens)) {
+    test.describe(screen, () => {
+      test.use({ viewport })
+      test(`an opened project moves to the middle of the screen, on a ${screen}`, async ({ page }) => {
+        await page.goto('/', { waitUntil: 'load' })
+        for (const name of [...PROJECTS.slice(1).reverse(), 'Mavora']) {
+          const row = band(page, name)
+          await row.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+          await row.click()
+          await expect(row).toHaveAttribute('aria-expanded', 'true')
+          const { top, below, taller, atEnd } = await placeOf(row)
+          if (atEnd) continue
+          if (taller) expect(Math.abs(top), name).toBeLessThan(1.5)
+          else expect(Math.abs(top - below), name).toBeLessThan(1.5)
+        }
+      })
+    })
+  }
 })
