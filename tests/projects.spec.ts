@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import { expect, PROJECTS, still, test } from './page.ts'
 
 const band = (page: Page, name: string) =>
@@ -6,23 +6,37 @@ const band = (page: Page, name: string) =>
 const open = (page: Page) => page.locator('.row[aria-expanded=true] .name')
 const settled = (page: Page) => page.waitForFunction(() => document.getAnimations().length === 0)
 
-test('one project is open at a time, and the pressed band stays where it is', async ({ page }) => {
+/** Where the band of a project is on the screen, and whether the page is scrolled as far as it goes. */
+const placeOf = (row: Locator) =>
+  row.evaluate((el) => {
+    const { top, bottom, height } = el.closest('.band')!.getBoundingClientRect()
+    const end = document.documentElement.scrollHeight - innerHeight
+    return { top, below: innerHeight - bottom, taller: height > innerHeight, atEnd: scrollY <= 0 || scrollY >= end - 1 }
+  })
+
+test('one project is open at a time', async ({ page }) => {
   await page.goto('/')
   await expect(open(page)).toHaveText(['Mavora'])
   for (const name of [...PROJECTS.slice(1).reverse(), 'Mavora']) {
     const row = band(page, name)
     await row.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-    const top = () => row.evaluate((el) => el.getBoundingClientRect().top)
-    const before = await top()
     await row.click()
-    expect(Math.abs((await top()) - before), `${name}, right away`).toBeLessThan(1.5)
     await settled(page)
-    expect(Math.abs((await top()) - before), `${name}, after the slide`).toBeLessThan(1.5)
     await expect(open(page)).toHaveText([name])
     await expect(page.locator('.panel:visible')).toHaveCount(1)
     await expect(page.locator('.sliding')).toHaveCount(0)
   }
-  await band(page, 'Mavora').click()
+})
+
+test('a closed project stays where it is on the screen', async ({ page }) => {
+  await page.goto('/')
+  const row = band(page, 'Mavora')
+  await row.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const top = () => row.evaluate((el) => el.getBoundingClientRect().top)
+  const before = await top()
+  await row.click()
+  await settled(page)
+  expect(Math.abs((await top()) - before)).toBeLessThan(1.5)
   await expect(open(page)).toHaveCount(0)
 })
 
@@ -51,5 +65,19 @@ test.describe('with animations turned off', () => {
     await band(page, 'Paylane').click()
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
     await expect(open(page)).toHaveText(['Paylane'])
+  })
+
+  // Headless Chrome skips smooth scrolling, so the middle is checked where the page jumps there.
+  test('an opened project moves to the middle of the screen', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' })
+    for (const name of [...PROJECTS.slice(1).reverse(), 'Mavora']) {
+      const row = band(page, name)
+      await row.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+      await row.click()
+      const { top, below, taller, atEnd } = await placeOf(row)
+      if (atEnd) continue
+      if (taller) expect(Math.abs(top), name).toBeLessThan(1.5)
+      else expect(Math.abs(top - below), name).toBeLessThan(1.5)
+    }
   })
 })

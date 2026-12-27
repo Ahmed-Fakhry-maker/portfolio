@@ -5,9 +5,16 @@ const SLIDE = { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)' }
 
 const topOf = (el: Element) => el.getBoundingClientRect().top
 
+/** Scrolls the page so the band sits in the middle of the screen, or at its top if it is taller. */
+function centre(band: Element, behavior: ScrollBehavior) {
+  const { top, height } = band.getBoundingClientRect()
+  scrollBy({ top: top - Math.max(0, (innerHeight - height) / 2), behavior })
+}
+
 /**
  * Lets the page slide when a project opens or closes, while the pressed band stays where it is on
- * the screen. Call the returned function with that band just before `open` changes.
+ * the screen. A project that opens then scrolls to the middle of the screen. Call the returned
+ * function with that band just before `open` changes.
  */
 export function useSlide(open: string | null) {
   const before = useRef<{ pressed: HTMLElement; tops: Map<Element, number> } | null>(null)
@@ -17,7 +24,10 @@ export function useSlide(open: string | null) {
     const { pressed, tops } = before.current
     before.current = null
     scrollBy({ top: topOf(pressed) - tops.get(pressed)!, behavior: 'instant' })
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const opened = pressed.getAttribute('aria-expanded') === 'true' && pressed.closest('.band')
+    if (opened) centre(opened, still ? 'instant' : 'smooth')
+    if (still) return
 
     tops.delete(pressed)
     const page = pressed.closest('.page')!
