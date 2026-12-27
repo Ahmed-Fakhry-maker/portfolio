@@ -85,7 +85,7 @@
 }
 
 .panel {
-  padding-top: 8px;
+  padding-block: 8px 56px;
 }
 
 .panel[hidden] {
@@ -127,12 +127,14 @@
   color: var(--band);
 }
 
+/* The whole screen of the project, never cut, so it shows the shape of what was really made. */
 .panel img {
   grid-column: span 2;
+  align-self: start;
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px 10px 0 0;
+  border-radius: 10px;
 }
 
 @container page (700px <= width < 1100px) {
@@ -150,18 +152,11 @@
 
   .panel {
     grid-template-columns: 240px minmax(0, 1fr);
+    padding-bottom: 40px;
   }
 
-  .facts {
-    padding: 0 0 36px;
-  }
-
-  /* As tall as the facts beside it, and cut off on the right where it has to be. */
   .panel img {
     grid-column: auto;
-    height: 100%;
-    object-fit: cover;
-    object-position: 0 0;
   }
 }
 
@@ -201,7 +196,7 @@
 
   .panel {
     row-gap: 24px;
-    padding-top: 0;
+    padding-block: 0 32px;
   }
 
   .facts {
@@ -221,6 +216,6 @@
   }
 
   .panel img {
-    border-radius: 8px 8px 0 0;
+    border-radius: 8px;
   }
 }

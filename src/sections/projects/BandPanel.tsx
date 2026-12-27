@@ -28,11 +28,11 @@ export function BandPanel({ project, open, loading }: Props) {
       </div>
       <img
         loading={loading}
-        sizes={SIZES}
-        srcSet={`${picture.small} 1050w, ${picture.large} 1690w`}
+        sizes={picture.small && SIZES}
+        srcSet={picture.small && `${picture.small} 1050w, ${picture.large} ${picture.width}w`}
         src={picture.large}
-        width="1690"
-        height="1056"
+        width={picture.width}
+        height={picture.height}
         alt={picture.alt}
       />
     </div>

@@ -4,7 +4,6 @@ import mavoraSmall from '../assets/projects/mavora-small.webp'
 import mavora from '../assets/projects/mavora.webp'
 import paylaneSmall from '../assets/projects/paylane-small.webp'
 import paylane from '../assets/projects/paylane.webp'
-import perchSmall from '../assets/projects/perch-small.webp'
 import perch from '../assets/projects/perch.webp'
 import ummahSmall from '../assets/projects/ummah-small.webp'
 import ummah from '../assets/projects/ummah.webp'
@@ -17,8 +16,11 @@ export type Project = {
   tools: string
   facts: string[]
   links: { label: string; url: string }[]
-  /** 1690 by 1056 pixels, and 1050 by 656 for phones. */
-  picture: { large: string; small: string; alt: string }
+  /**
+   * The whole screen of the project, never cut. `small` is 1050 pixels wide, for phones; a picture
+   * that is not much wider than that has none.
+   */
+  picture: { large: string; small?: string; width: number; height: number; alt: string }
 }
 
 /** In the order of the page. The first one starts open. */
@@ -40,7 +42,9 @@ export const projects: Project[] = [
     picture: {
       large: mavora,
       small: mavoraSmall,
-      alt: "Mavora's electronics page, with filters and three products",
+      width: 1690,
+      height: 1056,
+      alt: "Mavora's electronics page, with its categories, filters and first products",
     },
   },
   {
@@ -59,7 +63,8 @@ export const projects: Project[] = [
     ],
     picture: {
       large: perch,
-      small: perchSmall,
+      width: 1020,
+      height: 730,
       alt: "Three of Perch's panels: the task list, a typed task being read, and the calendar",
     },
   },
@@ -80,7 +85,9 @@ export const projects: Project[] = [
     picture: {
       large: framelab,
       small: framelabSmall,
-      alt: "FrameLab's editor, with a form on the left and the finished CV on the right",
+      width: 1690,
+      height: 1056,
+      alt: "FrameLab's editor, with shapes and icons on the left, a CV in the middle and its settings on the right",
     },
   },
   {
@@ -100,6 +107,8 @@ export const projects: Project[] = [
     picture: {
       large: paylane,
       small: paylaneSmall,
+      width: 1690,
+      height: 1056,
       alt: "Paylane's overview, with monthly salary cost, employees and a budget chart",
     },
   },
@@ -118,6 +127,8 @@ export const projects: Project[] = [
     picture: {
       large: ummah,
       small: ummahSmall,
+      width: 1690,
+      height: 1056,
       alt: "Ummah Academy's home page, offering Quran, Tajweed, Ijazah and Arabic lessons",
     },
   },
