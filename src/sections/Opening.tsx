@@ -15,7 +15,6 @@ export function Opening() {
             <span>{profile.name}</span> <span className="gradient">{profile.role}</span>
           </h1>
           <p className="lead">{profile.lead}</p>
-          <p className="place">{profile.place}</p>
         </div>
         <ContactLinks />
       </div>

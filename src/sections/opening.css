@@ -34,12 +34,6 @@ h1 .gradient {
 .words .lead {
   margin-top: 40px;
 }
-.place {
-  display: none;
-  margin-top: 28px;
-  color: var(--soft);
-  text-wrap: balance;
-}
 
 /* The words are cut out of the gradient. The padding makes room for the tail of the p. */
 @media screen and (forced-colors: none) {
@@ -55,11 +49,6 @@ h1 .gradient {
 }
 
 /* The introduction gets the whole width, and the card goes under it. */
-@container page (width < 1100px) {
-  .place {
-    display: block;
-  }
-}
 @container page (700px <= width < 1100px) {
   .opening {
     row-gap: 56px;
