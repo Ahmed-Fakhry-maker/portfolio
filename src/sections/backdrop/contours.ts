@@ -130,7 +130,9 @@ export function drawContours(
       }
     }
     const colour = mix(colours.accent, colours.accentEnd, l / (levels - 1))
-    ctx.strokeStyle = rgba(colour, (major ? 0.5 : 0.22) * (colours.dark ? 1 : 0.85))
+    // As strong as the lines can be with every grey text over them still easy to read (4.5:1).
+    const strength = colours.dark ? (major ? 0.11 : 0.065) : major ? 0.15 : 0.09
+    ctx.strokeStyle = rgba(colour, strength)
     ctx.lineWidth = major ? 1.2 : 0.8
     ctx.stroke()
   }
