@@ -88,8 +88,8 @@ export function Contact() {
           <p className="label">Get in touch</p>
           <h2>Let’s build something that ships.</h2>
           <p className="lead">
-            I am looking for a software developer role. Send me a message and tell me what you are
-            building.
+            Available for a software development position. Send me a message and let me know what
+            you’re working on.
           </p>
         </div>
         <div className="ways">

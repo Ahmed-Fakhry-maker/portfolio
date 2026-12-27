@@ -17,7 +17,7 @@ test('the whole text is there without scripts', async ({ browser }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByText('Works without JavaScript')).toBeVisible()
-  await expect(page.getByText('I am looking for a software developer role.')).toBeVisible()
+  await expect(page.getByText('Available for a software development position.')).toBeVisible()
   await page.close()
 })
 
