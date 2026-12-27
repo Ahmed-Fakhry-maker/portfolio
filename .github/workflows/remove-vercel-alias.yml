@@ -1,0 +1,55 @@
+name: Remove Vercel's automatic address
+
+# Vercel gives every production deploy the address portfolio-ahmed-fakhry.vercel.app
+# and has no setting to stop it. The site's only public address is ahmedfakhryhasan.vercel.app,
+# so this removes the automatic one as soon as Vercel reports a production deploy ready.
+# It needs a Vercel access token in the repository secret VERCEL_TOKEN.
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: remove-vercel-alias
+  cancel-in-progress: false
+
+jobs:
+  remove:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      startsWith(github.event.deployment.environment, 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALIAS: portfolio-ahmed-fakhry.vercel.app
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Remove the address
+        shell: bash
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Add a Vercel access token as the repository secret VERCEL_TOKEN."
+            exit 1
+          fi
+          npm install --global vercel@latest --silent
+          # Vercel can attach the address a little after it reports the deploy ready,
+          # so keep trying for about two minutes.
+          for try in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if vercel alias rm "$ALIAS" --confirm-name "$ALIAS" --scope ahmed-fakhry --token "$VERCEL_TOKEN"; then
+              echo "Removed $ALIAS."
+              exit 0
+            fi
+            sleep 10
+          done
+          status=$(curl -s -o /dev/null -w '%{http_code}' "https://$ALIAS/")
+          if [ "$status" = "404" ]; then
+            echo "$ALIAS was not attached to this deploy, nothing to remove."
+            exit 0
+          fi
+          echo "::error::$ALIAS still answers ($status) and could not be removed."
+          exit 1
