@@ -18,7 +18,7 @@ const problems = () => {
   const texts = shown.filter((el) => [...el.childNodes].some(isText))
   const name = (el: Element) => el.textContent!.trim().slice(0, 40)
 
-  const rows = '.header, .card .head, .card dl > div, .skills tbody tr, .row, .links'
+  const rows = '.header, .card .head, .card dl > div, .skills tbody tr, .row, .links, .contact .end'
   const touching = [...document.querySelectorAll(rows)].filter((row) => {
     const parts = [...row.childNodes]
       .filter((node) => !(node instanceof Element && node.matches('.skip')))
@@ -38,7 +38,10 @@ const problems = () => {
     sideways: document.documentElement.scrollWidth - wide,
     outside: texts.filter((el) => boxOf(el).left < 19 || boxOf(el).right > wide - 19).map(name),
     touching: touching.map(name),
-    small: texts.filter((el) => parseFloat(getComputedStyle(el).fontSize) < 17).map(name),
+    // The small capital labels in the contact section are the one exception.
+    small: texts
+      .filter((el) => !el.matches('.label') && parseFloat(getComputedStyle(el).fontSize) < 17)
+      .map(name),
   }
 }
 

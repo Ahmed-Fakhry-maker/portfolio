@@ -1,4 +1,4 @@
-/** Who the page is about. No phone number, email address or client names here. */
+/** Who the page is about. No client names here. */
 export const profile = {
   name: 'Ahmed Fakhry',
   role: 'Software Developer',
@@ -10,5 +10,9 @@ export const profile = {
 export const linkedin = 'https://www.linkedin.com/in/ahmed-fakhry-hasan/'
 export const github = 'https://github.com/Ahmed-Fakhry-maker'
 
-/** The CV's address once its PDF is in public/, such as '/ahmed-fakhry-cv.pdf'. Its button shows only then. */
-export const cv: string | null = null
+/** Shown only in the contact section. */
+export const email = 'ahmedfakhry260@gmail.com'
+export const phone = { text: '+20 109 916 0360', number: '+201099160360' }
+
+/** The CV, a PDF in public/. Without it (null) its button and card don't show. */
+export const cv: string | null = '/ahmed-fakhry-cv.pdf'

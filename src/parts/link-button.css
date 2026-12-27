@@ -1,5 +1,6 @@
 .links {
   display: flex;
+  flex-wrap: wrap; /* on the narrowest phones the CV button moves to a second line */
   gap: 12px;
 }
 

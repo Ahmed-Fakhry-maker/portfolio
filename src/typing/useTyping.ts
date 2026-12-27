@@ -3,7 +3,7 @@ import { typeWhenReached } from './engine.ts'
 import './typing.css'
 
 const PARTS =
-  '.header p, .words, .card, .row, .facts, :is(.skills, .contact) > h2, tbody tr, .contact > div'
+  '.header p, .words, .card, .row, .facts, .skills > h2, tbody tr, .contact :is(.intro, .way, .end)'
 const NOT_WANTED = '(prefers-reduced-motion: reduce), (forced-colors: active)'
 
 /** Types each part of the page when the visitor reaches it, or leaves the whole text in place. */

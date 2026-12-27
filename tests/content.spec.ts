@@ -29,6 +29,7 @@ test('every link leads to the right place', async ({ page }) => {
   expect(await outside.evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual([
     linkedin,
     github,
+    '/ahmed-fakhry-cv.pdf',
     'https://mavora-nu.vercel.app/',
     `${github}/Mavora`,
     'https://perch-notch.web.app/',
@@ -43,6 +44,7 @@ test('every link leads to the right place', async ({ page }) => {
     `${linkedin}details/certifications/`,
     linkedin,
     github,
+    '/ahmed-fakhry-cv.pdf',
   ])
   const rels = await outside.evaluateAll((all) => all.map((a) => a.getAttribute('rel')))
   expect(new Set(rels)).toEqual(new Set(['noreferrer']))
@@ -85,9 +87,27 @@ test('the page works under the security policy it has online', async ({ page }) 
   await expect(page.locator('.band').first()).toHaveCSS('background-image', /rgb\(41, 80, 173\)/)
 })
 
-test('no phone number or email address is on the page', async ({ page }) => {
+test('the email address and phone number are only in the contact section', async ({ page }) => {
   await page.goto('/')
-  expect(await page.content()).not.toMatch(/mailto:|tel:|[\w.]+@[\w-]+\.\w+|\b01\d{9}\b/)
+  const contact = page.locator('#contact')
+  await expect(contact.locator('a[href="mailto:ahmedfakhry260@gmail.com"]')).toHaveCount(1)
+  await expect(contact.locator('a[href="tel:+201099160360"]')).toHaveCount(1)
+  const elsewhere = await page.evaluate(() => {
+    const copy = document.documentElement.cloneNode(true) as HTMLElement
+    copy.querySelector('#contact')!.remove()
+    return copy.outerHTML
+  })
+  expect(elsewhere).not.toMatch(/mailto:|tel:|[\w.]+@[\w-]+\.\w+|\b01\d{9}\b|109 916/)
+})
+
+test('the CV button and card open the CV, with the address of the site in it', async ({ page }) => {
+  await page.goto('/')
+  const links = page.locator('a[href="/ahmed-fakhry-cv.pdf"]')
+  await expect(links).toHaveCount(2) // the button under the name, and the card in the contact section
+  await expect(page.locator('#contact a[href="/ahmed-fakhry-cv.pdf"]')).toHaveAttribute('target', '_blank')
+  const response = await page.request.get('/ahmed-fakhry-cv.pdf')
+  expect(response.headers()['content-type']).toBe('application/pdf')
+  expect((await response.body()).includes('https://ahmed-fakhry-hasan.vercel.app/')).toBe(true)
 })
 
 test('screen readers get the headings and the table', async ({ page }) => {

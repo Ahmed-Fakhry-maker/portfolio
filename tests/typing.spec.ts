@@ -46,7 +46,7 @@ test('each part waits until it is reached, and no line on the screen stays blank
 }) => {
   await page.goto('/')
   await typed(page)
-  expect(await untyped(page, 'anywhere')).toContain('Contact')
+  expect(await untyped(page, 'anywhere')).toContain('Get in touch')
   const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
   for (let y = 0; y < end + 500; y += 500) {
     await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y)
@@ -83,7 +83,7 @@ test('a part is complete at once when the keyboard reaches it', async ({ page })
 test('paper gets the whole text, also in the middle of typing', async ({ page }) => {
   await page.goto('/')
   await page.emulateMedia({ media: 'print' })
-  await expect(page.locator('.contact .button').first()).toHaveCSS('opacity', '1')
+  await expect(page.locator('.contact .way svg').first()).toHaveCSS('opacity', '1')
   for (const caret of await page.locator('.caret').all()) await expect(caret).toBeHidden()
 })
 
