@@ -124,7 +124,6 @@ export const projects: Project[] = [
     facts: [
       'Accounts, booking and messages',
       'Chatbot in English and Arabic',
-      'Built with Ahmed Gamal Farouk',
     ],
     // Its code is in a private repository.
     links: [{ label: 'Live site', url: 'https://ummah-academy-blue.vercel.app/' }],
@@ -166,7 +165,6 @@ export const projects: Project[] = [
     facts: [
       '128 browser games, 25 reviewed for families',
       'Favorites and search with no account',
-      'Built with Ahmed Gamal Farouk',
     ],
     // The code on GitHub is older than the live site.
     links: [{ label: 'Live site', url: 'https://joy-studio-three.vercel.app/' }],
