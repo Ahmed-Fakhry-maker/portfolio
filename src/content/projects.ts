@@ -2,6 +2,8 @@ import cinemaGateSmall from '../assets/projects/cinema-gate-small.webp'
 import cinemaGate from '../assets/projects/cinema-gate.webp'
 import framelabSmall from '../assets/projects/framelab-small.webp'
 import framelab from '../assets/projects/framelab.webp'
+import joyStudioSmall from '../assets/projects/joy-studio-small.webp'
+import joyStudio from '../assets/projects/joy-studio.webp'
 import mavoraSmall from '../assets/projects/mavora-small.webp'
 import mavora from '../assets/projects/mavora.webp'
 import paylaneSmall from '../assets/projects/paylane-small.webp'
@@ -154,6 +156,26 @@ export const projects: Project[] = [
       width: 1690,
       height: 1056,
       alt: "Cinema Gate's home page, with a film search and the ten top rated films on TMDB",
+    },
+  },
+  {
+    id: 'joy-studio',
+    name: 'Joy Studio',
+    what: 'Arcade of browser games, in English and Arabic',
+    tools: 'Astro, Svelte, TypeScript, Tailwind CSS',
+    facts: [
+      '128 browser games, 25 reviewed for families',
+      'Favorites and search with no account',
+      'Built with Ahmed Gamal Farouk',
+    ],
+    // The code on GitHub is older than the live site.
+    links: [{ label: 'Live site', url: 'https://joy-studio-three.vercel.app/' }],
+    picture: {
+      large: joyStudio,
+      small: joyStudioSmall,
+      width: 1690,
+      height: 1056,
+      alt: "Joy Studio's home page, with its interactive joystick and the Family, Unrated and Adults sections",
     },
   },
 ]

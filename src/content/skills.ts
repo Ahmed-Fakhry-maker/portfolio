@@ -2,7 +2,7 @@ export const skills = [
   {
     area: 'Front end',
     tools: 'React, TypeScript, Tailwind CSS',
-    usedIn: 'FrameLab, Ummah Academy, Cinema Gate',
+    usedIn: 'FrameLab, Ummah Academy, Cinema Gate, Joy Studio',
   },
   {
     area: 'Back end',

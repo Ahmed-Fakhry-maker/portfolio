@@ -41,6 +41,7 @@
   --band-6: light-dark(#07564f, #044943);
   --band-7: light-dark(#065142, #044437);
   --band-8: light-dark(#054c35, #033f2b);
+  --band-9: light-dark(#04472a, #023a21);
 }
 
 /* The button in the header sets this, and public/theme.js on the next visit. */

@@ -17,7 +17,7 @@ export const test = base.extend<{ quiet: void }>({
 })
 export { expect }
 
-export const PROJECTS = ['Mavora', 'Perch', 'FrameLab', 'Paylane', 'Ummah Academy', 'Cinema Gate']
+export const PROJECTS = ['Mavora', 'Perch', 'FrameLab', 'Paylane', 'Ummah Academy', 'Cinema Gate', 'Joy Studio']
 /** For tests where nothing has to move. */
 export const still = { contextOptions: { reducedMotion: 'reduce' as const } }
 

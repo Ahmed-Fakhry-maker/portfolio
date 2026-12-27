@@ -41,6 +41,7 @@ test('every link leads to the right place', async ({ page }) => {
     'https://ummah-academy-blue.vercel.app/',
     'https://cinema-gate.vercel.app/',
     `${github}/Cinema-Gate`,
+    'https://joy-studio-three.vercel.app/',
     `${linkedin}details/certifications/`,
     `${linkedin}details/certifications/`,
     linkedin,
@@ -115,7 +116,7 @@ test('screen readers get the headings and the table', async ({ page }) => {
   await page.goto('/')
   const headings = page.getByRole('heading')
   expect(await headings.evaluateAll((all) => all.map((h) => Number(h.tagName[1])))).toEqual([
-    1, 2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 2,
+    1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 2,
   ])
   const table = page.getByRole('table', { name: 'Skills' })
   await expect(table.getByRole('columnheader')).toHaveText(['Area', 'Tools', 'Used in'])

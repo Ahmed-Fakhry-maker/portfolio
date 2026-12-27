@@ -1,6 +1,6 @@
 # Portfolio
 
-The portfolio of Ahmed Fakhry, a software developer in Cairo: experience, six projects, skills and contact on one page.
+The portfolio of Ahmed Fakhry, a software developer in Cairo: experience, seven projects, skills and contact on one page.
 
 Built with React, TypeScript and Vite. Tested with Playwright in Chrome and Edge.
 
