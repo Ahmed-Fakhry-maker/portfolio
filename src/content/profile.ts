@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Ahmed Fakhry',
   role: 'Software Developer',
-  lead: 'I build web and Windows software end to end, from the interface to the server and the database.',
+  lead: 'I design and build complete web and Windows applications, covering the interface, the server and the database.',
   looking: 'I am looking for a software developer role.',
 }
 

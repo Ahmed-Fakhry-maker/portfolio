@@ -1,4 +1,5 @@
 import { Background } from './sections/Background.tsx'
+import { Chat } from './sections/chat/Chat.tsx'
 import { Contact } from './sections/Contact.tsx'
 import { Header } from './sections/Header.tsx'
 import { Opening } from './sections/Opening.tsx'
@@ -20,6 +21,7 @@ export default function App() {
           <Contact />
         </div>
       </main>
+      <Chat />
     </div>
   )
 }

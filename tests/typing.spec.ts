@@ -70,14 +70,14 @@ test('a project types its facts when it opens, and never twice', async ({ page }
 
 test('a part is complete at once when the keyboard reaches it', async ({ page }) => {
   await page.goto('/')
-  await page.locator('.words .button').first().focus()
-  const left = await page.evaluate(() => {
-    const words = document.querySelector('.words')!
+  const way = page.locator('.contact a.way').first()
+  await way.focus()
+  const left = await way.evaluate((part) => {
     const ranges = [...(CSS.highlights.get('untyped') ?? [])] as Range[]
-    return ranges.filter((range) => words.contains(range.startContainer)).length
+    return ranges.filter((range) => part.contains(range.startContainer)).length
   })
   expect(left).toBe(0)
-  await expect(page.locator('.words .waiting')).toHaveCount(0)
+  await expect(way.locator('.waiting')).toHaveCount(0)
 })
 
 test('paper gets the whole text, also in the middle of typing', async ({ page }) => {

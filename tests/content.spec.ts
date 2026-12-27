@@ -27,9 +27,6 @@ test('every link leads to the right place', async ({ page }) => {
   const linkedin = 'https://www.linkedin.com/in/ahmed-fakhry-hasan/'
   const outside = page.locator('a[target=_blank]')
   expect(await outside.evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual([
-    linkedin,
-    github,
-    '/ahmed-fakhry-cv.pdf',
     'https://mavora-nu.vercel.app/',
     `${github}/Mavora`,
     'https://perch-notch.web.app/',
@@ -102,10 +99,10 @@ test('the email address and phone number are only in the contact section', async
   expect(elsewhere).not.toMatch(/mailto:|tel:|[\w.]+@[\w-]+\.\w+|\b01\d{9}\b|109 916/)
 })
 
-test('the CV button and card open the CV, with the address of the site in it', async ({ page }) => {
+test('the CV card opens the CV, with the address of the site in it', async ({ page }) => {
   await page.goto('/')
   const links = page.locator('a[href="/ahmed-fakhry-cv.pdf"]')
-  await expect(links).toHaveCount(2) // the button under the name, and the card in the contact section
+  await expect(links).toHaveCount(1) // the card in the contact section
   await expect(page.locator('#contact a[href="/ahmed-fakhry-cv.pdf"]')).toHaveAttribute('target', '_blank')
   const response = await page.request.get('/ahmed-fakhry-cv.pdf')
   expect(response.headers()['content-type']).toBe('application/pdf')

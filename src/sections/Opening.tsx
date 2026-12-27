@@ -1,7 +1,6 @@
 import { job } from '../content/background.ts'
 import { profile } from '../content/profile.ts'
 import { Card } from '../parts/Card.tsx'
-import { ContactLinks } from '../parts/ContactLinks.tsx'
 import { Backdrop } from './backdrop/Backdrop.tsx'
 import './opening.css'
 
@@ -16,7 +15,6 @@ export function Opening() {
           </h1>
           <p className="lead">{profile.lead}</p>
         </div>
-        <ContactLinks />
       </div>
       <Card
         label="Experience"
