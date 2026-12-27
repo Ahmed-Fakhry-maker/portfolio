@@ -9,13 +9,12 @@ export function Background() {
       <Card label="Education" value={degree.years} title={degree.title} details={degree.school}>
         <p className="more">{degree.grade}</p>
       </Card>
-      <Card label={`Publication · ${paper.publisher}`} value={paper.part} title={paper.title}>
-        <p className="more">
-          <a href={paper.url} target="_blank" rel="noreferrer">
-            Read the paper <Arrow />
-          </a>
-        </p>
-      </Card>
+      <Card
+        label={`Publication · ${paper.publisher}`}
+        value={paper.part}
+        title={paper.title}
+        details={paper.details}
+      />
       {certificates.groups.map(({ company, names }) => (
         <Card
           key={company}

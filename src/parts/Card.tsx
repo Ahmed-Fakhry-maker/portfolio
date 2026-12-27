@@ -9,7 +9,7 @@ type Props = {
   role?: string
   details?: ReactNode
   list?: string[]
-  children: ReactNode
+  children?: ReactNode
 }
 
 export function Card({

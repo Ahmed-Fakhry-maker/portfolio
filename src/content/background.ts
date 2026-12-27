@@ -24,7 +24,8 @@ export const paper = {
   part: 'Co-author, 2025',
   title:
     'A Systematic Literature Review of Optimization Algorithms for the University Course Timetabling Problem',
-  url: 'https://doi.org/10.1007/978-981-96-5013-2_11',
+  details:
+    'A review of the optimization algorithms used to solve the university course timetabling problem.',
 }
 
 /** The two companies with the most certificates on LinkedIn, newest first. */

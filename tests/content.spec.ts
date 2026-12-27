@@ -39,7 +39,6 @@ test('every link leads to the right place', async ({ page }) => {
     'https://simple-managementsystem.vercel.app/',
     `${github}/Simple-Management-System`,
     'https://ummah-academy-blue.vercel.app/',
-    'https://doi.org/10.1007/978-981-96-5013-2_11',
     `${linkedin}details/certifications/`,
     `${linkedin}details/certifications/`,
     linkedin,
