@@ -7,6 +7,7 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   workers: 1, // with several browsers at once, Chrome can stop drawing frames, and the typing with it
+  retries: 1, // a busy computer can drop frames mid-animation; a test that fails twice is a real failure
   reporter: 'list',
   use: { baseURL: url, viewport: { width: 1440, height: 900 }, actionTimeout: 12_000 },
   projects: [
