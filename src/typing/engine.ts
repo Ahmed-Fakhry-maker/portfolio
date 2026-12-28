@@ -8,7 +8,6 @@ const LETTER = 0.4 // ms for one letter, for each pixel of text size: 32 in the 
 const PAUSE = 50 // ms between two lines
 const LEAD = 150 // ms the caret stands before the first letter
 const REST = 300 // ms it stays after the last one
-const BREAK = 150 // ms between two frames count at most this much, after a break in a background tab
 const FONT = 1000 // ms the words wait for their font, before they start without it
 // Parts that come into view together start one after another, like reading.
 const DOWN = 0.8 // ms for each pixel further down
@@ -178,7 +177,8 @@ export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
   }
 
   function frame(now: number) {
-    const passed = last ? Math.min(now - last, BREAK) : 0
+    // A computer that draws no frame for a moment doesn't slow the typing: it catches up.
+    const passed = last ? now - last : 0
     for (const job of running) write(job, passed)
     for (const { caret, at } of [...running].map((job) => ({
       caret: job.caret,
@@ -199,6 +199,8 @@ export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
   const resized = new ResizeObserver(wake)
   resized.observe(document.body)
   addEventListener('scroll', wake, { passive: true, signal })
+  // In a background tab, the typing stops and goes on where it stopped.
+  document.addEventListener('visibilitychange', () => document.hidden && (last = 0), { signal })
   for (const part of parts) {
     cover(part)
     // Someone using the keyboard doesn't have to wait.

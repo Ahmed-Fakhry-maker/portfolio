@@ -24,21 +24,93 @@ const untyped = (page: Page, where: 'anywhere' | 'on screen', part = '.page') =>
 const typed = (page: Page) =>
   expect.poll(() => untyped(page, 'on screen'), { timeout: 8000, intervals: [50] }).toEqual([])
 
-test('the first screen types itself quickly, and nothing moves', async ({ page }) => {
-  await page.goto('/')
-  expect((await untyped(page, 'anywhere')).length).toBeGreaterThan(40)
-  await typed(page)
-  expect(await page.evaluate(() => performance.now())).toBeLessThan(4000)
-  const moved = await page.evaluate(async () => {
-    const shifts: number[] = []
-    new PerformanceObserver((list) => {
-      for (const shift of list.getEntries())
-        shifts.push((shift as unknown as { value: number }).value)
-    }).observe({ type: 'layout-shift', buffered: true })
-    await new Promise((done) => setTimeout(done, 100))
-    return shifts.reduce((sum, value) => sum + value, 0)
+/**
+ * Ms from the moment the typing starts until now. Not from the start of the visit: how long the
+ * test computer takes to load the page isn't what the typing tests check.
+ */
+const typingFor = (page: Page) =>
+  page.evaluate(() => performance.now() - (window as unknown as { started: number }).started)
+const timeTyping = (page: Page) =>
+  page.addInitScript(() => {
+    const seen = new MutationObserver(() => {
+      if (!document.documentElement?.classList.contains('ready')) return
+      ;(window as unknown as { started: number }).started = performance.now()
+      seen.disconnect()
+    })
+    seen.observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] })
   })
-  expect(moved).toBeLessThan(0.01)
+
+/** Stops the frames for three seconds in the middle of the typing, with the tab hidden or not. */
+const breakInTyping = async (page: Page, hidden: boolean) => {
+  await page.addInitScript(() => {
+    const frames = window as unknown as { paused: boolean; waiting: FrameRequestCallback[] }
+    const draw = window.requestAnimationFrame.bind(window)
+    frames.waiting = []
+    window.requestAnimationFrame = (then) =>
+      draw((now) => (frames.paused ? frames.waiting.push(then) : then(now)))
+  })
+  await page.goto('/')
+  await expect.poll(() => untyped(page, 'on screen')).not.toHaveLength(0)
+  await page.waitForFunction(() => document.documentElement.classList.contains('ready'))
+  await page.waitForTimeout(300)
+  await page.evaluate((hidden) => {
+    ;(window as unknown as { paused: boolean }).paused = true
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, hidden)
+  await page.waitForTimeout(3000)
+  await page.evaluate(() => {
+    const frames = window as unknown as { paused: boolean; waiting: FrameRequestCallback[] }
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false })
+    document.dispatchEvent(new Event('visibilitychange'))
+    frames.paused = false
+    for (const then of frames.waiting.splice(0)) requestAnimationFrame(then)
+  })
+}
+
+/**
+ * These tests hold the typing to the clock. When this computer is short of memory, it can freeze a
+ * page for seconds, timers and all, which no page can help; a run that happens to hit that is tried
+ * again. Three slow runs in a row are a real slowdown.
+ */
+test.describe('against the clock', () => {
+  test.describe.configure({ retries: 2 })
+
+  test('the first screen types itself quickly, and nothing moves', async ({ page }) => {
+    await timeTyping(page)
+    await page.goto('/')
+    expect((await untyped(page, 'anywhere')).length).toBeGreaterThan(40)
+    await typed(page)
+    expect(await typingFor(page)).toBeLessThan(4000)
+    const moved = await page.evaluate(async () => {
+      const shifts: number[] = []
+      new PerformanceObserver((list) => {
+        for (const shift of list.getEntries())
+          shifts.push((shift as unknown as { value: number }).value)
+      }).observe({ type: 'layout-shift', buffered: true })
+      await new Promise((done) => setTimeout(done, 100))
+      return shifts.reduce((sum, value) => sum + value, 0)
+    })
+    expect(moved).toBeLessThan(0.01)
+  })
+
+  test('a slow computer, at ten frames a second, types just as fast', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.requestAnimationFrame = (draw) => window.setTimeout(() => draw(performance.now()), 100)
+      window.cancelAnimationFrame = (id) => clearTimeout(id)
+    })
+    await timeTyping(page)
+    await page.goto('/')
+    await typed(page)
+    expect(await typingFor(page)).toBeLessThan(4000)
+  })
+
+  test('a computer that stops drawing for a moment catches up, and the typing ends on time', async ({
+    page,
+  }) => {
+    await breakInTyping(page, false)
+    await expect.poll(() => untyped(page, 'on screen'), { timeout: 1000 }).toEqual([])
+  })
 })
 
 test('each part waits until it is reached, and no line on the screen stays blank', async ({
@@ -110,14 +182,11 @@ test('the gradient words type themselves too', async ({ page }) => {
   expect(widths.length, 'steps from covered to typed').toBeGreaterThan(5)
 })
 
-test('a slow computer, at ten frames a second, types just as fast', async ({ page }) => {
-  await page.addInitScript(() => {
-    window.requestAnimationFrame = (draw) => window.setTimeout(() => draw(performance.now()), 100)
-    window.cancelAnimationFrame = (id) => clearTimeout(id)
-  })
-  await page.goto('/')
+test('in a background tab the typing waits, and goes on where it stopped', async ({ page }) => {
+  await breakInTyping(page, true)
+  await page.waitForTimeout(100)
+  expect(await untyped(page, 'on screen')).not.toEqual([])
   await typed(page)
-  expect(await page.evaluate(() => performance.now())).toBeLessThan(4000)
 })
 
 test('a font that never arrives does not hold the words back', async ({ page }) => {
