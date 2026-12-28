@@ -1,4 +1,5 @@
 export const skills = [
+  { area: 'Oracle', tools: 'APEX, E-Business Suite', usedIn: 'Esperti' },
   {
     area: 'Front end',
     tools: 'React, TypeScript, Tailwind CSS',
@@ -20,5 +21,4 @@ export const skills = [
     tools: 'Playwright, GitHub Actions',
     usedIn: 'Mavora, FrameLab, Ummah Academy, Cinema Gate',
   },
-  { area: 'Oracle', tools: 'APEX, E-Business Suite', usedIn: 'Esperti' },
 ]
