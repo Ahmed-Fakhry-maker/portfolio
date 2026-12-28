@@ -21,7 +21,7 @@ export const degree = {
 
 export const paper = {
   publisher: 'Springer',
-  part: 'Co-author, 2025',
+  part: 'Co-author, 2024',
   title:
     'A Systematic Literature Review of Optimization Algorithms for the University Course Timetabling Problem',
   details:
