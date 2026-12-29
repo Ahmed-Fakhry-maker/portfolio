@@ -6,10 +6,7 @@ export const job = {
   length: '16 months',
   details:
     'Eleven finance, HR and supply chain reports and an APEX search page, in SQL and PL/SQL.',
-  times: [
-    { kind: 'Full-time', when: 'Feb to Nov 2026' },
-    { kind: 'Internship', when: 'Aug 2025 to Jan 2026' },
-  ],
+  times: [{ kind: 'Full-time', when: 'Aug 2025 to Nov 2026' }],
 }
 
 export const degree = {
