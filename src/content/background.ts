@@ -5,7 +5,7 @@ export const job = {
   role: 'Oracle Technical Consultant',
   length: '16 months',
   details:
-    'Eleven finance, HR and supply chain reports and an APEX search page, in SQL and PL/SQL.',
+    'More than eleven finance, HR and supply chain reports and an APEX search page, in SQL and PL/SQL.',
   times: [{ kind: 'Full-time', when: 'Aug 2025 to Nov 2026' }],
 }
 
