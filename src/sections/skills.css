@@ -15,12 +15,9 @@
   letter-spacing: -0.025em;
 }
 
-.skills-intro,
 .skills-heading > p {
   max-width: 360px;
   color: var(--soft);
-  font-size: 16px;
-  line-height: 24px;
 }
 
 .skills table {
@@ -102,8 +99,6 @@
   .skills tbody td:last-child {
     margin-top: 6px;
     text-align: left;
-    font-size: 15px;
-    line-height: 22px;
   }
 
   .skills tbody td:last-child::before {
