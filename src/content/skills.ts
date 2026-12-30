@@ -1,74 +1,24 @@
-export type SkillProject = {
-  name: string
-  url?: string
-}
-
-export type Skill = {
-  area: string
-  tools: string[]
-  usedIn: SkillProject[]
-}
-
-export const skills: Skill[] = [
-  {
-    area: 'Oracle',
-    tools: ['APEX', 'E-Business Suite', 'SQL', 'PL/SQL'],
-    usedIn: [{ name: 'Esperti Solutions' }],
-  },
+export const skills = [
+  { area: 'Oracle', tools: 'APEX, E-Business Suite', usedIn: 'Esperti' },
   {
     area: 'Front end',
-    tools: ['React', 'TypeScript', 'JavaScript', 'Astro', 'Svelte', 'Tailwind CSS', 'Fabric.js'],
-    usedIn: [
-      { name: 'FrameLab', url: 'https://frame-lab-gold.vercel.app/' },
-      { name: 'Ummah Academy', url: 'https://ummah-academy-blue.vercel.app/' },
-      { name: 'Cinema Gate', url: 'https://cinema-gate.vercel.app/' },
-      { name: 'Joy Studio', url: 'https://joy-studio-three.vercel.app/' },
-    ],
+    tools: 'React, TypeScript, Tailwind CSS',
+    usedIn: 'FrameLab, Ummah Academy, Cinema Gate, Joy Studio',
   },
   {
     area: 'Back end',
-    tools: ['Node.js', 'Express', 'Firebase', 'REST APIs'],
-    usedIn: [
-      { name: 'Mavora', url: 'https://mavora-nu.vercel.app/' },
-      { name: 'Paylane', url: 'https://simple-managementsystem.vercel.app/' },
-      { name: 'Ummah Academy', url: 'https://ummah-academy-blue.vercel.app/' },
-      { name: 'Cinema Gate', url: 'https://cinema-gate.vercel.app/' },
-    ],
+    tools: 'Node.js, JavaScript, Express, Firebase',
+    usedIn: 'Mavora, Paylane, Ummah Academy, Cinema Gate',
   },
   {
     area: 'Databases',
-    tools: ['PostgreSQL', 'Firebase', 'SQL', 'PL/SQL'],
-    usedIn: [
-      { name: 'Mavora', url: 'https://mavora-nu.vercel.app/' },
-      { name: 'Paylane', url: 'https://simple-managementsystem.vercel.app/' },
-      { name: 'Ummah Academy', url: 'https://ummah-academy-blue.vercel.app/' },
-      { name: 'Cinema Gate', url: 'https://cinema-gate.vercel.app/' },
-      { name: 'Esperti Solutions' },
-    ],
+    tools: 'PostgreSQL, SQL, PL/SQL',
+    usedIn: 'Mavora, Paylane, Ummah Academy, Esperti',
   },
+  { area: 'Desktop', tools: 'C++, Windows API', usedIn: 'Perch' },
   {
-    area: 'Desktop',
-    tools: ['C++', 'Windows API'],
-    usedIn: [{ name: 'Perch', url: 'https://perch-notch.web.app/' }],
-  },
-  {
-    area: 'Testing & delivery',
-    tools: ['Playwright', 'GitHub Actions', 'continuous integration'],
-    usedIn: [
-      { name: 'Mavora', url: 'https://mavora-nu.vercel.app/' },
-      { name: 'FrameLab', url: 'https://frame-lab-gold.vercel.app/' },
-      { name: 'Ummah Academy', url: 'https://ummah-academy-blue.vercel.app/' },
-      { name: 'Cinema Gate', url: 'https://cinema-gate.vercel.app/' },
-    ],
-  },
-  {
-    area: 'Product & accessibility',
-    tools: ['Responsive design', 'accessible HTML', 'English and Arabic interfaces'],
-    usedIn: [
-      { name: 'FrameLab', url: 'https://frame-lab-gold.vercel.app/' },
-      { name: 'Ummah Academy', url: 'https://ummah-academy-blue.vercel.app/' },
-      { name: 'Cinema Gate', url: 'https://cinema-gate.vercel.app/' },
-      { name: 'Joy Studio', url: 'https://joy-studio-three.vercel.app/' },
-    ],
+    area: 'Testing',
+    tools: 'Playwright, GitHub Actions',
+    usedIn: 'Mavora, FrameLab, Ummah Academy, Cinema Gate',
   },
 ]
