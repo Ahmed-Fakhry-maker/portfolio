@@ -57,9 +57,9 @@ export const projects: Project[] = [
     what: 'Offline task manager for Windows, in a notch at the top of the screen',
     tools: 'C++, Windows API',
     facts: [
-      'About 17,000 lines of C++',
+      'About 18,000 lines of C++',
       'Reads typed tasks in English and Arabic',
-      '23 test programs and its own installer',
+      '25 test programs and its own installer',
     ],
     links: [
       { label: 'Website', url: 'https://perch-notch.web.app/' },

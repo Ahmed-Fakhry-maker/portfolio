@@ -133,7 +133,7 @@ test('a project types its facts when it opens, and never twice', async ({ page }
   await typed(page)
   const row = page.getByRole('button', { name: /^Perch/ })
   await row.click()
-  expect((await untyped(page, 'anywhere', '#perch')).join()).toContain('17,000 lines')
+  expect((await untyped(page, 'anywhere', '#perch')).join()).toContain('18,000 lines')
   await typed(page)
   await row.click()
   await row.click()
