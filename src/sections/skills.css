@@ -16,7 +16,7 @@
 }
 
 .skills-heading > p {
-  max-width: 360px;
+  max-width: 440px;
   color: var(--soft);
 }
 
@@ -50,6 +50,41 @@
 
 .skills td:last-child {
   text-align: right;
+}
+
+.skill-tools,
+.skill-projects {
+  margin: 0;
+  padding: 0;
+}
+
+.skill-tools > span,
+.skill-projects > span {
+  display: inline;
+}
+
+.skill-tool {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--raised);
+  vertical-align: middle;
+}
+
+.skill-project-link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.skill-project-link:hover {
+  color: var(--accent);
+}
+
+.skill-separator {
+  white-space: pre;
 }
 
 @container page (700px <= width < 1100px) {
