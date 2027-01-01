@@ -43,3 +43,39 @@ test.describe('without movement', () => {
     await expect(chat.getByRole('link')).toHaveCount(2)
   })
 })
+
+test('Doombot keeps the visitor’s choices when the palette changes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/')
+  await page.locator('.header .logo').click()
+  await page.getByRole('button', { name: 'Open the chat' }).click()
+  const chat = page.getByRole('dialog')
+  await expect(chat).toHaveAccessibleName('Chat with Doombot')
+  await expect(chat.locator('.chat-head p')).toHaveText('Doombot')
+  const messages = chat.getByRole('listitem')
+  await expect(messages).toHaveText([
+    'Doombot: Doombot online. Welcome to Latveria, visitor.',
+    'Doombot: By decree of Doom, you may inspect Ahmed’s career on LinkedIn or his code on GitHub.',
+  ], { timeout: 15000 })
+  await expect(messages.first()).toBeInViewport({ ratio: 1 })
+
+  for (const [name, url, reply] of [
+    ['LinkedIn', linkedin, 'Doombot: I’ve opened Ahmed’s LinkedIn dossier in a new tab. Study it well.'],
+    ['GitHub', github, 'Doombot: Ahmed’s GitHub is open in a new tab. Doom expects a thorough code review.'],
+  ]) {
+    const link = chat.getByRole('link', { name })
+    await expect(link).toHaveAttribute('href', url)
+    await page.context().route(url, (route) => route.fulfill({ body: '' }))
+    const [tab] = await Promise.all([page.context().waitForEvent('page'), link.click()])
+    await tab.close()
+    await expect(messages.last()).toHaveText(reply)
+  }
+
+  await chat.locator('.logo').click()
+  await expect(chat).toHaveAccessibleName("Chat with Ahmed's assistant")
+  await expect(messages).toHaveCount(6)
+  await expect(messages.last()).toHaveText('Assistant: His GitHub is open in a new tab.')
+  await chat.locator('.logo').click()
+  await expect(chat.locator('.you')).toHaveText(['You: LinkedIn', 'You: GitHub'])
+  await expect(messages.last()).toContainText('Doom expects a thorough code review.')
+})

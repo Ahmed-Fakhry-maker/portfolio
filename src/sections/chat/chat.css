@@ -113,6 +113,16 @@
   border-radius: 6px;
   padding: 10px 14px;
 }
+/* Leave room for both greeting bubbles above the choices on short phones. */
+@media (height < 640px) {
+  .chat-log {
+    margin-block: 0;
+    padding: 12px 16px;
+  }
+  .chat-log li {
+    max-width: 100%;
+  }
+}
 .chat-log .bot {
   align-self: flex-start;
   background: var(--raised);

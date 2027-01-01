@@ -2,20 +2,39 @@ import { useEffect, useRef, useState } from 'react'
 import { github, linkedin } from '../../content/profile.ts'
 import { LinkButton } from '../../parts/LinkButton.tsx'
 import { LogoMark } from '../../parts/LogoMark.tsx'
+import { useDoomPalette } from '../../theme/useTheme.ts'
 import './chat.css'
 
-/** What the assistant says when the chat first opens, one message after another. */
-const GREETING = [
-  "Hi, I'm Ahmed's assistant.",
-  'You can see his experience on LinkedIn or his code on GitHub. Pick one below.',
-]
+const ASSISTANT = {
+  name: "Ahmed's assistant",
+  speaker: 'Assistant',
+  typing: 'The assistant is typing',
+  greeting: "Hi, I'm Ahmed's assistant.",
+  offer: 'You can see his experience on LinkedIn or his code on GitHub. Pick one below.',
+  linkedin: 'His LinkedIn is open in a new tab.',
+  github: 'His GitHub is open in a new tab.',
+}
 
+const DOOMBOT = {
+  name: 'Doombot',
+  speaker: 'Doombot',
+  typing: 'Doombot is typing',
+  greeting: 'Doombot online. Welcome to Latveria, visitor.',
+  offer: 'By decree of Doom, you may inspect Ahmed’s career on LinkedIn or his code on GitHub.',
+  linkedin: 'I’ve opened Ahmed’s LinkedIn dossier in a new tab. Study it well.',
+  github: 'Ahmed’s GitHub is open in a new tab. Doom expects a thorough code review.',
+}
+
+const GREETING = ['greeting', 'offer'] as const
 const CHOICES = [
-  { label: 'LinkedIn', href: linkedin, reply: 'His LinkedIn is open in a new tab.' },
-  { label: 'GitHub', href: github, reply: 'His GitHub is open in a new tab.' },
-]
+  { label: 'LinkedIn', href: linkedin, reply: 'linkedin' },
+  { label: 'GitHub', href: github, reply: 'github' },
+] as const
 
-type Message = { from: 'bot' | 'you'; text: string }
+// Resolve lines at render time so changing the palette keeps the conversation and typing progress.
+type Message =
+  | { from: 'bot'; text: (typeof GREETING)[number] | (typeof CHOICES)[number]['reply'] }
+  | { from: 'you'; text: string }
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -26,6 +45,7 @@ const PAUSE = 700
  * A chat that only answers: there is no box to write in, only the two choices it offers.
  */
 export function Chat() {
+  const voice = useDoomPalette() ? DOOMBOT : ASSISTANT
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [typing, setTyping] = useState(false)
@@ -62,7 +82,7 @@ export function Chat() {
   // The newest message stays in view.
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight })
-  }, [messages, typing])
+  }, [messages, typing, open, voice])
 
   // Opening moves the keyboard into the chat; Escape closes it and returns to the button.
   useEffect(() => {
@@ -93,13 +113,13 @@ export function Chat() {
           className="chat-panel"
           id="chat-panel"
           role="dialog"
-          aria-label="Chat with Ahmed's assistant"
+          aria-label={`Chat with ${voice.name}`}
           tabIndex={-1}
           ref={panel}
         >
           <div className="chat-head">
             <LogoMark id="chat-logo-ink" />
-            <p>Ahmed's assistant</p>
+            <p>{voice.name}</p>
             <button
               type="button"
               className="chat-close"
@@ -117,12 +137,12 @@ export function Chat() {
           <ol className="chat-log" ref={log} aria-live="polite">
             {messages.map((message, i) => (
               <li key={i} className={message.from}>
-                <span className="hidden">{message.from === 'bot' ? 'Assistant: ' : 'You: '}</span>
-                {message.text}
+                <span className="hidden">{message.from === 'bot' ? voice.speaker : 'You'}: </span>
+                {message.from === 'bot' ? voice[message.text] : message.text}
               </li>
             ))}
             {typing && (
-              <li className="bot dots" aria-label="The assistant is typing">
+              <li className="bot dots" aria-label={voice.typing}>
                 <i />
                 <i />
                 <i />
@@ -145,6 +165,7 @@ export function Chat() {
         className="chat-launcher"
         ref={launcher}
         aria-label={open ? 'Close the chat' : 'Open the chat'}
+        title={open ? 'Close the chat' : `Chat with ${voice.name}`}
         aria-expanded={open}
         aria-controls={open ? 'chat-panel' : undefined}
         onClick={() => {
