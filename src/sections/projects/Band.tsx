@@ -1,6 +1,7 @@
 import type { Project } from '../../content/projects.ts'
 import { BandPanel } from './BandPanel.tsx'
 import { icons } from './icons.ts'
+import { ProjectArt } from './ProjectArt.tsx'
 
 type Props = {
   project: Project
@@ -13,6 +14,7 @@ export function Band({ project, open, loading, onPress }: Props) {
   const { id, name, what, tools } = project
   return (
     <article className="band" id={id}>
+      <ProjectArt id={id} open={open} />
       <h3>
         <button
           type="button"

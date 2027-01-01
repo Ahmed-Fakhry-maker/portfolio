@@ -133,7 +133,7 @@ const tooFaint = async (seen: { picture: string; texts: ReturnType<typeof readTe
 }
 
 const WITHOUT_WORDS = `
-  .page * { color: transparent !important; -webkit-text-fill-color: transparent !important; }
+  .page *:not(canvas) { color: transparent !important; -webkit-text-fill-color: transparent !important; }
   .page .gradient { background: none !important; }
   .page :is(svg, .sign) { visibility: hidden; }`
 
