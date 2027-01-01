@@ -98,9 +98,7 @@ export function Chat() {
           ref={panel}
         >
           <div className="chat-head">
-            <span className="logo">
-              <LogoMark id="chat-logo-ink" />
-            </span>
+            <LogoMark id="chat-logo-ink" />
             <p>Ahmed's assistant</p>
             <button
               type="button"

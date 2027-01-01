@@ -7,6 +7,14 @@
 #cinema-gate { --project: light-dark(#aa3028, #ff9988); }
 #joy-studio { --project: light-dark(#873584, #eca9ed); }
 
+/* Keep the seven illustrations distinct in the alternate palette. */
+[data-palette='doom'] #perch { --project: light-dark(#385368, #c2d8e7); }
+[data-palette='doom'] #paylane { --project: light-dark(#00605c, #6de5d5); }
+[data-palette='doom'] #ummah { --project: light-dark(#405f12, #b8df74); }
+[data-palette='doom'] #cinema-gate { --project: light-dark(#864116, #f4ac6c); }
+[data-palette='doom'] #joy-studio { --project: light-dark(#135b71, #81d6f7); }
+[data-palette='doom'] .band { --paper: light-dark(#f9fcfa, #0b1816); }
+
 .band {
   --project: var(--accent);
   --paper: light-dark(#fffdf9, #19161e);

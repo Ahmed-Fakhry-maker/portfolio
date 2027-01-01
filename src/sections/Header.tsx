@@ -1,4 +1,3 @@
-import { profile } from '../content/profile.ts'
 import { LogoMark } from '../parts/LogoMark.tsx'
 import { ThemeButton } from '../theme/ThemeButton.tsx'
 import './header.css'
@@ -10,9 +9,7 @@ export function Header() {
       <a className="skip" href="#projects">
         Skip to projects
       </a>
-      <a className="logo" href="#about" title={profile.name} aria-label={profile.name}>
-        <LogoMark id="logo-ink" />
-      </a>
+      <LogoMark id="logo-ink" />
       <Nav />
       <ThemeButton />
     </header>

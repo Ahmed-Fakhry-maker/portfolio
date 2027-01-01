@@ -7,7 +7,7 @@ const read = (): Theme => (root().dataset.theme === 'light' ? 'light' : 'dark')
 
 function watch(changed: () => void) {
   const observer = new MutationObserver(changed)
-  observer.observe(root(), { attributeFilter: ['data-theme'] })
+  observer.observe(root(), { attributeFilter: ['data-theme', 'data-palette'] })
   return () => observer.disconnect()
 }
 
@@ -28,4 +28,23 @@ function choose(theme: Theme) {
 /** The colours the page is in, and a function that changes them. public/theme.js sets the first ones. */
 export function useTheme(): [Theme, (theme: Theme) => void] {
   return [useSyncExternalStore(watch, read, () => 'dark'), choose]
+}
+
+// The logo changes the palette independently of the sun/moon preference.
+const doom = () => root().dataset.palette === 'doom'
+
+export function useDoomPalette() {
+  return useSyncExternalStore(watch, doom, () => false)
+}
+
+export function togglePalette() {
+  const enable = !doom()
+  if (enable) root().dataset.palette = 'doom'
+  else delete root().dataset.palette
+  try {
+    if (enable) localStorage.setItem('palette', 'doom')
+    else localStorage.removeItem('palette')
+  } catch {
+    // The choice still applies to the current page when storage is disabled.
+  }
 }

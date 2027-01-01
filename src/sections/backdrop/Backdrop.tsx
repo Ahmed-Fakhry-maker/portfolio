@@ -106,7 +106,7 @@ export function Backdrop() {
       colours = readColours(host)
       draw(performance.now())
     })
-    theme.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+    theme.observe(document.documentElement, { attributeFilter: ['data-theme', 'data-palette'] })
 
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse' || finger || still.matches || !seen) return

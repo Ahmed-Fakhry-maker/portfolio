@@ -35,6 +35,24 @@
   scrollbar-color: var(--soft) var(--page);
 }
 
+/* The cloak, armour and brass clasps of the alternate logo. */
+[data-palette='doom'] {
+  --ink: light-dark(#0c211d, #edf5f2);
+  --soft: light-dark(#364f48, #b6cec6);
+  --line: light-dark(rgb(16 63 46 / 0.22), rgb(195 233 213 / 0.2));
+
+  --page: light-dark(#f4f8f5, #081410);
+  --page-middle: light-dark(#ddede3, #0b2c21);
+  --page-end: light-dark(#dae4e8, #192930);
+
+  --raised: light-dark(rgb(255 255 255 / 0.9), rgb(190 233 213 / 0.1));
+  --raised-end: light-dark(rgb(236 247 242 / 0.65), rgb(159 193 210 / 0.05));
+
+  --accent: light-dark(#006337, #68ed93);
+  --accent-end: light-dark(#73500c, #f4cd72);
+  --on-accent: light-dark(#ffffff, #061711);
+}
+
 ::selection {
   background: var(--accent);
   color: var(--on-accent);

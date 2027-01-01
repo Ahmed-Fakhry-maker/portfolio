@@ -150,7 +150,7 @@ export function ProjectArt({ id, open }: { id: string; open: boolean }) {
     const theme = new MutationObserver(refresh)
     resize.observe(paper)
     view.observe(paper)
-    theme.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+    theme.observe(document.documentElement, { attributeFilter: ['data-theme', 'data-palette'] })
     reduced.addEventListener('change', refresh, options)
     document.addEventListener('visibilitychange', refresh, options)
     window.addEventListener('blur', release, options)

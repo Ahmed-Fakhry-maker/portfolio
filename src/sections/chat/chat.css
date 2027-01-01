@@ -76,10 +76,6 @@
 .chat-head p {
   flex: 1;
 }
-/* The header's logo tile, here only a picture */
-.chat-head .logo:hover {
-  border-color: var(--line);
-}
 .chat-close {
   display: grid;
   place-items: center;
