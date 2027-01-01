@@ -34,7 +34,7 @@ export function Backdrop() {
     const host = box.current!
     const paper = canvas.current!
     const ctx = paper.getContext('2d')!
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const still = matchMedia('(prefers-reduced-motion: reduce)')
 
     let colours = readColours(host)
     let w = 0
@@ -43,13 +43,25 @@ export function Backdrop() {
     let last = 0
     let seen = true
     const start = performance.now() - 12_000 // starts a little way in, so nothing begins from a pattern
-    const pointer: Pointer = { x: 0, y: 0, strength: 0 }
+    const pointer: Pointer = { x: 0, y: 0, strength: 0, touch: false }
     const target = { x: 0, y: 0, inside: false }
+    let finger: Touch | null = null
+
+    const aim = ({ clientX, clientY }: Touch | PointerEvent) => {
+      const bounds = host.getBoundingClientRect()
+      target.x = clientX - bounds.left
+      target.y = clientY - bounds.top
+      target.inside = target.x >= 0 && target.x <= w && target.y >= 0 && target.y <= h
+    }
 
     const draw = (now: number) => {
-      pointer.x += (target.x - pointer.x) * 0.08
-      pointer.y += (target.y - pointer.y) * 0.08
-      pointer.strength += ((target.inside ? 1 : 0) - pointer.strength) * 0.05
+      // A swipe can move the page between events. Follow the finger in canvas coordinates.
+      if (finger) aim(finger)
+      const follow = pointer.touch ? 0.55 : 0.08
+      const fade = pointer.touch ? (finger ? 0.32 : 0.14) : 0.05
+      pointer.x += (target.x - pointer.x) * follow
+      pointer.y += (target.y - pointer.y) * follow
+      pointer.strength += ((target.inside ? 1 : 0) - pointer.strength) * fade
       drawContours(ctx, w, h, (now - start) / 1000, colours, pointer)
     }
 
@@ -70,9 +82,17 @@ export function Backdrop() {
       last = now
       draw(now)
     }
+    const release = () => {
+      finger = null
+      target.inside = false
+    }
     const run = () => {
       cancelAnimationFrame(frame)
-      if (!still && seen && !document.hidden) frame = requestAnimationFrame(tick)
+      if (still.matches || !seen || document.hidden) {
+        release()
+        pointer.strength = 0
+        if (still.matches && seen && !document.hidden) draw(performance.now())
+      } else frame = requestAnimationFrame(tick)
     }
 
     const resize = new ResizeObserver(size)
@@ -89,17 +109,48 @@ export function Backdrop() {
     theme.observe(document.documentElement, { attributeFilter: ['data-theme'] })
 
     const move = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return
-      const box = host.getBoundingClientRect()
-      target.x = event.clientX - box.left
-      target.y = event.clientY - box.top
-      target.inside = target.y >= 0 && target.y <= box.height
-      if (!pointer.strength) Object.assign(pointer, { x: target.x, y: target.y })
+      if (event.pointerType !== 'mouse' || finger || still.matches || !seen) return
+      pointer.touch = false
+      aim(event)
+      if (pointer.strength < 0.01) Object.assign(pointer, { x: target.x, y: target.y })
     }
-    const leave = () => (target.inside = false)
-    addEventListener('pointermove', move, { passive: true })
-    document.documentElement.addEventListener('pointerleave', leave)
-    document.addEventListener('visibilitychange', run)
+    const leave = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse' && !finger) release()
+    }
+
+    // Passive touch events keep arriving during native panning, even after pointercancel.
+    // A second finger hands the gesture entirely to the browser until the next touchstart.
+    const touchStart = (event: TouchEvent) => {
+      if (still.matches || !seen || event.touches.length !== 1) return release()
+      const first = event.touches[0]
+      aim(first)
+      if (!target.inside) return
+      finger = first
+      pointer.touch = true
+      pointer.x = target.x
+      pointer.y = target.y
+      pointer.strength = 0.55 // Even a tap shorter than one frame leaves a small ripple.
+    }
+    const touchMove = (event: TouchEvent) => {
+      if (finger) finger = event.touches[0]
+    }
+    const touchEnd = (event: TouchEvent) => {
+      // Some browsers deliver the last position only when the finger lifts.
+      if (finger && event.changedTouches.length) aim(event.changedTouches[0])
+      release()
+    }
+
+    const events = new AbortController()
+    const options = { passive: true, signal: events.signal }
+    addEventListener('pointermove', move, options)
+    document.documentElement.addEventListener('pointerleave', leave, options)
+    addEventListener('touchstart', touchStart, options)
+    addEventListener('touchmove', touchMove, options)
+    addEventListener('touchend', touchEnd, options)
+    addEventListener('touchcancel', release, options)
+    addEventListener('blur', release, options)
+    still.addEventListener('change', run, options)
+    document.addEventListener('visibilitychange', run, options)
 
     size()
     run()
@@ -108,9 +159,7 @@ export function Backdrop() {
       resize.disconnect()
       view.disconnect()
       theme.disconnect()
-      removeEventListener('pointermove', move)
-      document.documentElement.removeEventListener('pointerleave', leave)
-      document.removeEventListener('visibilitychange', run)
+      events.abort()
     }
   }, [])
 

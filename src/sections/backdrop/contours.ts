@@ -9,11 +9,12 @@ export interface Palette {
   accentEnd: Rgb
 }
 
-/** Where the mouse is over the canvas, eased; strength goes to 0 when it leaves. */
+/** Local canvas position, with strength easing back to zero on release. */
 export interface Pointer {
   x: number
   y: number
   strength: number
+  touch: boolean
 }
 
 const mix = (a: Rgb, b: Rgb, k: number): Rgb => [
@@ -27,8 +28,8 @@ const levels = 18
 let field = new Float32Array(0)
 
 /**
- * Draws one frame of a slowly changing height map as a topographic map, from the page's blue to its
- * green, every fourth line stronger. The mouse raises a hill under it. Sizes are in CSS pixels, t in seconds.
+ * Draws a slowly changing height map in the theme's accents, every fourth line stronger.
+ * A finger or mouse raises a hill. Sizes are in CSS pixels, t in seconds.
  */
 export function drawContours(
   ctx: CanvasRenderingContext2D,
@@ -44,8 +45,9 @@ export function drawContours(
   const rows = Math.ceil(h / cell) + 1
   if (field.length !== cols * rows) field = new Float32Array(cols * rows)
 
-  // The heights at the corners of the cells: two layers of noise, and the hill under the mouse.
-  const r2 = (Math.min(w, 900) * 0.16) ** 2
+  // Keep the moving lines visible around the fingertip even on a narrow screen.
+  const radius = Math.min(w, 900) * 0.16
+  const r2 = (pointer.touch ? Math.max(88, radius) : radius) ** 2
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < cols; i++) {
       const x = i * cell
