@@ -16,32 +16,29 @@
 :root {
   color-scheme: dark;
 
-  --ink: light-dark(#0e1730, #f3f6fb);
-  --soft: light-dark(#4a5670, #a9b6c9);
-  --line: light-dark(rgb(14 35 80 / 0.16), rgb(255 255 255 / 0.15));
+  --ink: light-dark(#2d1b26, #fff7ee);
+  --soft: light-dark(#66505a, #d3bfc7);
+  --line: light-dark(rgb(73 34 53 / 0.18), rgb(255 228 215 / 0.17));
 
-  --page: light-dark(#f6f8fc, #0a0f1f);
-  --page-middle: light-dark(#dce6f6, #11244e);
-  --page-end: light-dark(#d0e8e6, #0a3a42);
+  --page: light-dark(#fffaf3, #19141c);
+  --page-middle: light-dark(#fcebdc, #321e30);
+  --page-end: light-dark(#f4dfe5, #522635);
 
-  --raised: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.09));
-  --raised-end: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.04));
+  --raised: light-dark(rgb(255 254 250 / 0.88), rgb(255 231 215 / 0.09));
+  --raised-end: light-dark(rgb(255 253 248 / 0.55), rgb(255 220 202 / 0.04));
 
-  --accent: light-dark(#1d4fd0, #8db4ff);
-  --accent-end: light-dark(#067a70, #6fe3cf);
-  --on-accent: light-dark(#ffffff, #0a1020);
+  --accent: light-dark(#a13a14, #ffbc83);
+  --accent-end: light-dark(#9c2356, #ff8fab);
+  --on-accent: light-dark(#fffcf9, #21131c);
 
-  /* The project bands, from the blue of the page to its green. Each band goes from its own colour
-     to the one two steps on, so one more project needs one more colour here. */
-  --band-1: light-dark(#2657d0, #2950ad);
-  --band-2: light-dark(#0b629f, #08568d);
-  --band-3: light-dark(#0a6181, #075571);
-  --band-4: light-dark(#095e6d, #06525f);
-  --band-5: light-dark(#085a5d, #054d50);
-  --band-6: light-dark(#07564f, #044943);
-  --band-7: light-dark(#065142, #044437);
-  --band-8: light-dark(#054c35, #033f2b);
-  --band-9: light-dark(#04472a, #023a21);
+  accent-color: var(--accent);
+  scrollbar-color: var(--soft) var(--page);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+  -webkit-text-fill-color: var(--on-accent);
 }
 
 /* The button in the header sets this, and public/theme.js on the next visit. */
@@ -96,7 +93,7 @@ strong {
 }
 
 :is(a, button):focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 

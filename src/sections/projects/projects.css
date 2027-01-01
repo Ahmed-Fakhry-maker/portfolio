@@ -1,9 +1,27 @@
+/* The accent stays with the project when the list is reordered. */
+#mavora { --project: var(--accent); }
+#perch { --project: light-dark(#65429b, #c7adff); }
+#framelab { --project: var(--accent-end); }
+#paylane { --project: light-dark(#805306, #f4cf7d); }
+#ummah { --project: light-dark(#256753, #94d8bf); }
+#cinema-gate { --project: light-dark(#aa3028, #ff9988); }
+#joy-studio { --project: light-dark(#873584, #eca9ed); }
+
 .band {
+  --project: var(--accent);
+  --paper: light-dark(#fffdf9, #19161e);
   position: relative;
-  /* Straight from left to right, so an open and a closed band match while they slide. */
-  background: linear-gradient(90deg, var(--band), var(--band-end));
-  color: #fff;
+  border-block-start: 1px solid var(--line);
+  background: var(--paper);
   print-color-adjust: exact;
+}
+
+.band:has(.row[aria-expanded='true']) {
+  background: color-mix(in srgb, var(--project) 9%, var(--paper));
+}
+
+.band:last-child {
+  border-block-end: 1px solid var(--line);
 }
 
 /* While bands slide, each one keeps its colour below it until the next one covers it. */
@@ -17,7 +35,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: calc((100% - 48px) / 3) minmax(0, 1fr) 20px;
+  grid-template-columns: calc((100% - 48px) / 3) minmax(0, 1fr) 40px;
   align-items: center;
   column-gap: 24px;
   width: 100%;
@@ -33,18 +51,34 @@
 }
 
 .row[aria-expanded='false']:hover {
-  background: rgb(255 255 255 / 0.06);
+  background: color-mix(in srgb, var(--project) 6%, transparent);
 }
 
 .row:focus-visible {
+  outline-color: var(--project);
   outline-offset: -5px;
 }
 
 .name {
-  font-size: 34px;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--project);
+  font-size: min(2.9cqi, 34px);
   font-weight: 600;
   line-height: 42px;
   letter-spacing: -0.025em;
+}
+
+.name svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .what {
@@ -52,9 +86,8 @@
   font-weight: 600;
 }
 
-/* 84% white has a contrast of 4.9 on the lightest band, the first one in light. */
-.tools {
-  color: rgb(255 255 255 / 0.84);
+.band .tools {
+  color: var(--soft);
 }
 
 .row .tools {
@@ -62,16 +95,28 @@
 }
 
 .sign {
-  position: relative;
-  width: 20px;
-  height: 20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--project);
+  background: color-mix(in srgb, var(--project) 12%, transparent);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.row:is(:hover, :focus-visible, [aria-expanded='true']) .sign {
+  background: var(--project);
+  color: var(--on-accent);
 }
 
 .sign::before,
 .sign::after {
   content: '';
-  position: absolute;
-  inset: 9px 0;
+  grid-area: 1 / 1;
+  width: 45%;
+  height: 2px;
+  border-radius: 2px;
   background: currentColor;
 }
 
@@ -102,12 +147,12 @@
 }
 
 .facts li {
-  border-top: 1px solid rgb(255 255 255 / 0.4);
+  border-top: 1px solid var(--line);
   padding-block: 16px;
 }
 
 .facts li:last-child {
-  border-bottom: 1px solid rgb(255 255 255 / 0.4);
+  border-bottom: 1px solid var(--line);
 }
 
 .facts .links {
@@ -115,16 +160,25 @@
 }
 
 .band .button {
-  border-color: rgb(255 255 255 / 0.4);
+  border-color: color-mix(in srgb, var(--project) 52%, transparent);
 }
 
 .band .button:hover {
-  border-color: #fff;
+  border-color: var(--project);
+}
+
+.band .button:focus-visible {
+  outline-color: var(--project);
 }
 
 .band .button.fill {
-  background: #fff;
-  color: var(--band);
+  background: var(--project);
+  color: var(--on-accent);
+}
+
+.band .button.fill:hover {
+  background: color-mix(in srgb, var(--project) 87%, var(--ink));
+  opacity: 1;
 }
 
 /* The whole screen of the project, never cut, so it shows the shape of what was really made. */
@@ -135,19 +189,26 @@
   width: 100%;
   height: auto;
   border-radius: 10px;
+  outline: 1px solid color-mix(in srgb, var(--project) 28%, transparent);
+  outline-offset: -1px;
 }
 
 @container page (700px <= width < 1100px) {
   .row {
-    grid-template-columns: 240px minmax(0, 1fr) 20px;
+    grid-template-columns: 240px minmax(0, 1fr) 36px;
     min-height: 104px;
     padding-block: 20px;
   }
 
   .name {
-    font-size: 27px;
+    font-size: 24px;
     line-height: 34px;
     letter-spacing: -0.022em;
+  }
+
+  .sign {
+    width: 36px;
+    height: 36px;
   }
 
   .panel {
@@ -162,21 +223,21 @@
 
 @container page (width < 700px) {
   .row {
-    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-columns: minmax(0, 1fr) 34px;
     align-items: start;
-    column-gap: 20px;
+    column-gap: 12px;
     min-height: 0;
     padding-block: 24px;
   }
 
   .name {
-    font-size: 27px;
+    font-size: clamp(23px, 7.25cqi, 27px);
     line-height: 34px;
     letter-spacing: -0.022em;
   }
 
   .about {
-    grid-area: 2 / 1;
+    grid-area: 2 / 1 / 3 / -1;
     margin-top: 4px;
   }
 
@@ -191,7 +252,8 @@
 
   .sign {
     grid-area: 1 / 2;
-    margin-top: 8px;
+    width: 34px;
+    height: 34px;
   }
 
   .panel {
@@ -217,5 +279,12 @@
 
   .panel img {
     border-radius: 8px;
+  }
+}
+
+@media (forced-colors: active) {
+  .sign::before,
+  .sign::after {
+    background: ButtonText;
   }
 }

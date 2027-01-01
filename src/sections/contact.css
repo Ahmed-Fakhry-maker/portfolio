@@ -19,7 +19,7 @@
 }
 
 .contact .intro .label {
-  color: light-dark(#07685f, #6fe3cf); /* the green of --accent-end, a step darker on light to read well */
+  color: var(--accent-end);
 }
 
 .contact h2 {
@@ -88,10 +88,6 @@
 .contact .icon.email,
 .contact .icon.location {
   --tint: var(--accent-end);
-}
-
-.contact .icon.linkedin {
-  --tint: light-dark(#0a66c2, #4d9be6);
 }
 
 .contact .icon.github {

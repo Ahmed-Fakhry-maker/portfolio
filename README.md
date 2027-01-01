@@ -9,7 +9,7 @@ Built with React, TypeScript and Vite. Tested with Playwright in Chrome and Edge
 - **Readable before the scripts.** The build writes the whole page into `index.html`, so it also works without JavaScript. React then takes over the same page.
 - **Typing on arrival.** Each part types itself when the reader reaches it. The words are in the page from the start, so search engines and screen readers get the full text, and people who prefer less motion see it at once. The code is in `src/typing/`.
 - **Project bands.** One project is open at a time. When another one opens, the pressed row stays where it is and the page slides around it. The code is in `src/sections/projects/`.
-- **Dark and light.** The page opens in dark. The button in the header changes the colours, and the browser remembers the choice. Both palettes are at the top of `src/styles/base.css`, with the colours of the project bands.
+- **Dark and light.** The page opens in dark. The button in the header changes the colours, and the browser remembers the choice. Both palettes are at the top of `src/styles/base.css`. Each project has an accent in `src/sections/projects/projects.css` and an outline in `src/sections/projects/icons.ts`, keyed by project ID.
 
 ## Run it
 

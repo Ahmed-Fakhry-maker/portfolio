@@ -3,8 +3,8 @@ import { expect, still, test, visitIn } from './page.ts'
 
 test.use(still)
 
-const DARK = 'rgb(10, 15, 31)'
-const LIGHT = 'rgb(246, 248, 252)'
+const DARK = 'rgb(25, 20, 28)'
+const LIGHT = 'rgb(255, 250, 243)'
 const expectColour = (page: Page, colour: string) =>
   expect(page.locator('body')).toHaveCSS('background-color', colour)
 
@@ -20,7 +20,7 @@ test('the button changes the colours, and the browser remembers them', async ({ 
   await page.goto('/')
   await page.getByRole('button', { name: 'Switch to light mode' }).click()
   await expectColour(page, LIGHT)
-  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#F6F8FC')
+  await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', '#FFFAF3')
   await page.reload()
   await expectColour(page, LIGHT)
   await page.getByRole('button', { name: 'Switch to dark mode' }).press('Enter')
@@ -29,6 +29,26 @@ test('the button changes the colours, and the browser remembers them', async ({ 
   await expectColour(page, DARK)
   await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible()
 })
+
+for (const theme of ['dark', 'light'] as const) {
+  test(`each project carries its own accent into its open panel in ${theme} mode`, async ({ page }) => {
+    await visitIn(page, theme)
+    const rows = page.locator('.band')
+    const colours = new Set<string>()
+    for (const band of await rows.all()) {
+      const row = band.locator('.row')
+      const accent = await row.locator('.name').evaluate((el) => getComputedStyle(el).color)
+      colours.add(accent)
+      if ((await row.getAttribute('aria-expanded')) === 'false') await row.press('Enter')
+      await expect(band.locator('.sign')).toHaveCSS('background-color', accent)
+      await expect(band.locator('.button.fill')).toHaveCSS('background-color', accent)
+      const openColour = await band.evaluate((el) => getComputedStyle(el).backgroundColor)
+      await row.press('Enter')
+      await expect(band).not.toHaveCSS('background-color', openColour)
+    }
+    expect(colours.size).toBe(await rows.count())
+  })
+}
 
 test('the chosen colours are there before the page scripts run', async ({ browser }) => {
   const page = await browser.newPage()
@@ -59,5 +79,5 @@ test('paper is always light, with plain words instead of the gradient', async ({
   await expectColour(page, LIGHT)
   const words = page.locator('h1 .gradient')
   await expect(words).toHaveCSS('background-image', 'none')
-  await expect(words).toHaveCSS('-webkit-text-fill-color', 'rgb(29, 79, 208)')
+  await expect(words).toHaveCSS('-webkit-text-fill-color', 'rgb(161, 58, 20)')
 })

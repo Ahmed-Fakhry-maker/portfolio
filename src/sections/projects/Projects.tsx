@@ -29,7 +29,6 @@ export function Projects() {
         <Band
           key={project.id}
           project={project}
-          place={i + 1}
           open={project.id === open}
           // The other pictures load after the page, so a project never opens onto an empty space.
           loading={i === 0 || loaded ? 'eager' : 'lazy'}

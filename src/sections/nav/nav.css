@@ -39,7 +39,7 @@
   color: var(--accent);
 }
 
-/* Sits behind the link of the part being read, with the page's blue to green along its foot. */
+/* Sits behind the current link with the same accent as the introduction. */
 .marker {
   position: absolute;
   inset-block: 0;

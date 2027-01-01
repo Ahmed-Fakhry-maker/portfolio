@@ -1,29 +1,18 @@
-import type { CSSProperties } from 'react'
 import type { Project } from '../../content/projects.ts'
 import { BandPanel } from './BandPanel.tsx'
+import { icons } from './icons.ts'
 
 type Props = {
   project: Project
-  /** Counted from 1. It decides the colours of the band. */
-  place: number
   open: boolean
   loading: 'eager' | 'lazy'
   onPress: (row: HTMLElement) => void
 }
 
-export function Band({ project, place, open, loading, onPress }: Props) {
+export function Band({ project, open, loading, onPress }: Props) {
   const { id, name, what, tools } = project
   return (
-    <article
-      className="band"
-      id={id}
-      style={
-        {
-          '--band': `var(--band-${place})`,
-          '--band-end': `var(--band-${place + 2})`,
-        } as CSSProperties
-      }
-    >
+    <article className="band" id={id}>
       <h3>
         <button
           type="button"
@@ -32,7 +21,12 @@ export function Band({ project, place, open, loading, onPress }: Props) {
           aria-controls={`${id}-panel`}
           onClick={(event) => onPress(event.currentTarget)}
         >
-          <span className="name">{name}</span>{' '}
+          <span className="name">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={icons[id] ?? icons.default} />
+            </svg>
+            {name}
+          </span>{' '}
           <span className="about">
             <span className="what">{what}</span> <span className="tools">{tools}</span>
           </span>

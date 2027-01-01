@@ -83,7 +83,9 @@ test('the tab and shared links have their title, text and pictures', async ({ pa
 test('the page works under the security policy it has online', async ({ page }) => {
   const response = await page.goto('/')
   expect(response!.headers()['content-security-policy']).toContain("default-src 'none'")
-  await expect(page.locator('.band').first()).toHaveCSS('background-image', /rgb\(41, 80, 173\)/)
+  const first = page.locator('.band').first()
+  await expect(first).toHaveCSS('background-image', 'none')
+  await expect(first.locator('.button.fill')).toHaveCSS('background-color', 'rgb(255, 188, 131)')
 })
 
 test('the email address and phone number are only in the contact section', async ({ page }) => {
