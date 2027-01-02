@@ -36,7 +36,8 @@
 }
 
 /* The cloak, armour and brass clasps of the alternate logo. */
-[data-palette='doom'] {
+[data-palette='doom'],
+.archive-access {
   --ink: light-dark(#0c211d, #edf5f2);
   --soft: light-dark(#364f48, #b6cec6);
   --line: light-dark(rgb(16 63 46 / 0.22), rgb(195 233 213 / 0.2));

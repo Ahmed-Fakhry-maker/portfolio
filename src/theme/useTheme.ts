@@ -37,14 +37,16 @@ export function useDoomPalette() {
   return useSyncExternalStore(watch, doom, () => false)
 }
 
-export function togglePalette() {
-  const enable = !doom()
+export function setDoomPalette(enable: boolean) {
   if (enable) root().dataset.palette = 'doom'
   else delete root().dataset.palette
   try {
-    if (enable) localStorage.setItem('palette', 'doom')
-    else localStorage.removeItem('palette')
+    if (enable) sessionStorage.setItem('archiveMode', 'doom')
+    else sessionStorage.removeItem('archiveMode')
   } catch {
     // The choice still applies to the current page when storage is disabled.
   }
+  // Keep the current section until a switch actually succeeds.
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+  window.scrollTo({ top: 0 })
 }

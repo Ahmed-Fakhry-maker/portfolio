@@ -1,0 +1,117 @@
+html:has(.archive-access[open]) {
+  overflow: hidden;
+}
+
+.archive-access {
+  width: min(394px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(20px, 6vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at top, var(--page-middle), transparent 75%), var(--page);
+  color: var(--ink);
+  box-shadow: 0 24px 76px #0005;
+  text-align: center;
+}
+
+.archive-access::backdrop {
+  background: rgb(4 12 10 / 70%);
+  backdrop-filter: blur(7px);
+}
+
+.archive-seal {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.archive-seal::before,
+.archive-seal::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-end));
+}
+.archive-seal::after {
+  rotate: 180deg;
+}
+.archive-access h2 {
+  font-size: clamp(24px, 6vw, 29px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.archive-access label {
+  display: block;
+  margin: 8px 0 18px;
+  color: var(--soft);
+}
+.archive-access input {
+  display: block;
+  width: 100%;
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--ink);
+  caret-color: var(--accent);
+  text-align: center;
+  font: 24px monospace;
+  letter-spacing: .44em;
+  text-indent: .44em;
+}
+.archive-access input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.archive-access input[aria-invalid='true'] {
+  outline-color: var(--accent-end);
+}
+#archive-feedback {
+  min-height: 24px;
+  margin: 7px 0;
+  line-height: 24px;
+  color: var(--accent-end);
+}
+.archive-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 12px;
+}
+.archive-actions button {
+  min-height: 48px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+.archive-actions [type='submit'] {
+  border: 0;
+  background: linear-gradient(110deg, var(--accent), var(--accent-end));
+  color: var(--on-accent);
+}
+.archive-actions button:hover {
+  border-color: currentColor;
+}
+.archive-actions [type='submit']:hover {
+  filter: brightness(.93);
+}
+.archive-actions button:disabled {
+  cursor: wait;
+}
+@media (height < 440px) {
+  .archive-access {
+    padding-block: 16px;
+  }
+  .archive-seal {
+    display: none;
+  }
+  .archive-access label {
+    margin-block: 4px 10px;
+  }
+}

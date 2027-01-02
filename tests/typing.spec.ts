@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { enterCode } from './archive.ts'
 import { expect, still, test } from './page.ts'
 
 /** The words that aren't typed yet, without closed projects: on the screen or anywhere, in one part of the page. */
@@ -45,6 +46,7 @@ test('opening the archives while typing reveals the new words and types later se
   const logo = page.locator('.header .logo')
   await page.locator('.words .caret').waitFor({ state: 'attached' })
   await logo.click()
+  await enterCode(page)
   await expect(page.locator('h1')).toContainText('Doom’s Archives')
   expect(await untyped(page, 'anywhere', '.words')).toEqual([])
   expect(await untyped(page, 'anywhere', '.contact')).toContain('State your proposal.')

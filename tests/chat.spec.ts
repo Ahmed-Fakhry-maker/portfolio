@@ -1,3 +1,4 @@
+import { enterCode } from './archive.ts'
 import { expect, still, test } from './page.ts'
 
 const github = 'https://github.com/Ahmed-Fakhry-maker'
@@ -48,6 +49,7 @@ test('Doombot keeps the visitor’s choices when the palette changes', async ({ 
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto('/')
   await page.locator('.header .logo').click()
+  await enterCode(page)
   await page.getByRole('button', { name: 'Open the chat' }).click()
   const chat = page.getByRole('dialog')
   await expect(chat).toHaveAccessibleName('Chat with Doombot')
@@ -76,6 +78,7 @@ test('Doombot keeps the visitor’s choices when the palette changes', async ({ 
   await expect(messages).toHaveCount(6)
   await expect(messages.last()).toHaveText('Assistant: His GitHub is open in a new tab.')
   await chat.locator('.logo').click()
+  await enterCode(page)
   await expect(chat.locator('.you')).toHaveText(['You: LinkedIn', 'You: GitHub'])
   await expect(messages.last()).toContainText('Doom expects a thorough code review.')
 })

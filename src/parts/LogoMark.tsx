@@ -1,12 +1,4 @@
-import { togglePalette, useDoomPalette } from '../theme/useTheme.ts'
-
-function switchAndReturnToTop() {
-  togglePalette()
-  // Clear the old section without reloading the page or losing query parameters.
-  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
-  // The page's scroll-behavior setting respects reduced motion.
-  window.scrollTo({ top: 0 })
-}
+import { setDoomPalette, useDoomPalette } from '../theme/useTheme.ts'
 
 /** Both logos follow the same palette. Each AF mark needs its own gradient id. */
 export function LogoMark({ id }: { id: string }) {
@@ -17,7 +9,11 @@ export function LogoMark({ id }: { id: string }) {
       type="button"
       aria-label="Doctor Doom palette"
       aria-pressed={doom}
-      onClick={switchAndReturnToTop}
+      aria-haspopup={doom ? undefined : 'dialog'}
+      onClick={() => {
+        if (doom) setDoomPalette(false)
+        else document.querySelector<HTMLDialogElement>('#archive-access')!.showModal()
+      }}
     >
       <svg viewBox="104 136 304 240" aria-hidden="true">
         <linearGradient id={id} x1="104" y1="136" x2="408" y2="376" gradientUnits="userSpaceOnUse">

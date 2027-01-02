@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { enterCode } from './archive.ts'
 import { expect, PROJECTS, still, test, visitIn } from './page.ts'
 
 test.use(still)
@@ -73,6 +74,7 @@ test('the button also works in a browser that keeps nothing', async ({ page }) =
   await expectColour(page, LIGHT)
   const logo = page.locator('.header .logo')
   await logo.click()
+  await enterCode(page)
   await expectColour(page, 'rgb(244, 248, 245)')
   await logo.click()
   await expectColour(page, LIGHT)
@@ -94,6 +96,7 @@ test('the logo returns to the top in both palettes without closing the open proj
   await row.click()
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
   await logo.click()
+  await enterCode(page)
   await expect(page).toHaveURL(home)
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   await expect(page.locator('.nav [aria-current]')).toHaveText('Dossier')
@@ -130,6 +133,7 @@ test('the archives change the whole portfolio and preserve the work and links', 
   )
   const links = await destinations()
   await logo.click()
+  await enterCode(page)
   await expect(page).toHaveTitle(/Doom’s Archives/)
   await expect(page.locator('.nav .label')).toHaveText([
     'Dossier', 'Inventions', 'Arsenal', 'Records', 'Send word',
@@ -162,6 +166,7 @@ test('Doom swaps all five navigation icons and both theme icons, then restores t
   const original = await outlines()
   expect(original).toHaveLength(7)
   await logo.click()
+  await enterCode(page)
   const doom = await outlines()
   expect(doom).toHaveLength(7)
   expect(new Set(doom).size).toBe(7)
@@ -187,6 +192,7 @@ test.describe('the palette on a phone', () => {
     await page.locator('.nav a[href="#background"]').tap()
     expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
     await logo.tap()
+    await enterCode(page, true)
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
     await expectColour(page, 'rgb(244, 248, 245)')
     await page.reload()

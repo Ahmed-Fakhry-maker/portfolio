@@ -7,6 +7,7 @@ import { Header } from './sections/Header.tsx'
 import { Opening } from './sections/Opening.tsx'
 import { Projects } from './sections/projects/Projects.tsx'
 import { Skills } from './sections/Skills.tsx'
+import { ArchiveAccess } from './theme/ArchiveAccess.tsx'
 import { useDoomPalette } from './theme/useTheme.ts'
 import { useTyping } from './typing/useTyping.ts'
 
@@ -35,6 +36,7 @@ export default function App() {
         </div>
       </main>
       <Chat />
+      <ArchiveAccess />
     </div>
   )
 }
