@@ -11,14 +11,12 @@ function switchAndReturnToTop() {
 /** Both logos follow the same palette. Each AF mark needs its own gradient id. */
 export function LogoMark({ id }: { id: string }) {
   const doom = useDoomPalette()
-  const action = doom ? 'Restore the original palette' : 'Switch to the Doctor Doom palette'
   return (
     <button
       className="logo"
       type="button"
       aria-label="Doctor Doom palette"
       aria-pressed={doom}
-      title={`${action} and return to the top`}
       onClick={switchAndReturnToTop}
     >
       <svg viewBox="104 136 304 240" aria-hidden="true">

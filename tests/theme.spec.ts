@@ -82,6 +82,7 @@ test('the logo returns to the top in both palettes without closing the open proj
   await page.goto('/?from=portfolio')
   const home = page.url()
   const logo = page.getByRole('button', { name: 'Doctor Doom palette' })
+  await expect(logo).not.toHaveAttribute('title')
   const icon = page.locator('link[rel=icon][type="image/svg+xml"]')
   const originalIcon = await icon.getAttribute('href')
   const accents = () => page.locator('.band .name').evaluateAll((names) =>
@@ -98,6 +99,7 @@ test('the logo returns to the top in both palettes without closing the open proj
   await expect(page.locator('.nav [aria-current]')).toHaveText('Dossier')
   await expect(logo).toHaveAttribute('aria-pressed', 'true')
   await expect(logo.locator('img')).toBeVisible()
+  await expect(logo).not.toHaveAttribute('title')
   await expect(icon).toHaveAttribute('href', '/doom.svg')
   await expectColour(page, 'rgb(8, 20, 16)')
   const alternate = await accents()
@@ -196,6 +198,7 @@ test.describe('the palette on a phone', () => {
     await page.locator('.nav a[href="#contact"]').tap()
     expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
     await page.locator('.chat-launcher').tap()
+    await expect(page.locator('.chat-head .logo')).not.toHaveAttribute('title')
     await page.locator('.chat-head .logo').tap()
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
     await expect(page.getByRole('dialog')).toBeVisible()
