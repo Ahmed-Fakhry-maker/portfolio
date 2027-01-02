@@ -1,16 +1,15 @@
 import { useLayoutEffect, useRef } from 'react'
-import { archive } from '../../content/archives.ts'
 import { DoomIcon } from '../../parts/DoomIcon.tsx'
 import { icons } from './icons.ts'
 import './nav.css'
 import { useActive } from './useActive.ts'
 
 const LINKS = [
-  { id: 'about', label: 'About', short: 'About', doomShort: 'Dossier' },
-  { id: 'projects', label: 'Projects', short: 'Work', doomShort: 'Builds' },
-  { id: 'skills', label: 'Skills', short: 'Skills', doomShort: 'Arsenal' },
-  { id: 'background', label: 'Background', short: 'History', doomShort: 'Records' },
-  { id: 'contact', label: 'Contact', short: 'Contact', doomShort: 'Send' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'background', label: 'Background' },
+  { id: 'contact', label: 'Contact' },
 ] as const
 const IDS = LINKS.map(({ id }) => id)
 const MOVE = { duration: 460, easing: 'cubic-bezier(.3, .7, .2, 1)' }
@@ -62,12 +61,10 @@ export function Nav({ doom }: { doom: boolean }) {
     place(nav.current!, marker.current!, active, true)
   }, [active])
 
-  // Centered tablet links can move when only the bar changes width.
+  // A rotation can move the icons even before the first resize notification.
   useLayoutEffect(() => {
-    let measured = false
     const sized = new ResizeObserver(() => {
-      if (measured) place(nav.current!, marker.current!, current.current, false)
-      measured = true
+      place(nav.current!, marker.current!, current.current, false)
     })
     sized.observe(nav.current!)
     for (const link of nav.current!.querySelectorAll('a')) sized.observe(link)
@@ -77,30 +74,24 @@ export function Nav({ doom }: { doom: boolean }) {
   return (
     <nav className="nav" aria-label="Main" ref={nav}>
       <span className="marker" ref={marker} aria-hidden="true" />
-      {LINKS.map(({ id, label, short, doomShort }) => {
-        const name = doom ? archive.nav[id] : label
-        const caption = doom ? doomShort : short
-        const description = doom ? `${name} · ${label}` : label
-        return (
-          <a
-            key={id}
-            href={`#${id}`}
-            title={description}
-            aria-current={active === id ? 'true' : undefined}
-            onClick={() => choose(id)}
-          >
-            {doom ? (
-              <DoomIcon name={id} />
-            ) : (
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d={icons[id]} />
-              </svg>
-            )}
-            <span className="label">{name}</span>
-            {caption !== name && <span className="label compact">{caption}</span>}
-          </a>
-        )
-      })}
+      {LINKS.map(({ id, label }) => (
+        <a
+          key={id}
+          href={`#${id}`}
+          aria-label={label}
+          aria-current={active === id ? 'true' : undefined}
+          onClick={() => choose(id)}
+        >
+          {doom ? (
+            <DoomIcon name={id} />
+          ) : (
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d={icons[id]} />
+            </svg>
+          )}
+          <span className="label">{label}</span>
+        </a>
+      ))}
     </nav>
   )
 }

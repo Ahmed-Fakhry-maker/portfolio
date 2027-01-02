@@ -75,11 +75,7 @@
   }
 }
 
-.nav .compact {
-  display: none;
-}
-
-/* Keep all five destinations one tap away, with their names under the icons. */
+/* On phones and tablets the icon keeps the full link name via aria-label. */
 @container page (width < 1100px) {
   .nav {
     flex: 1;
@@ -88,41 +84,23 @@
     margin-inline: clamp(8px, 3cqi, 24px);
   }
   .nav a {
-    flex: 1 1 auto;
-    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: center;
-    max-width: 112px;
-    min-height: 50px;
-    gap: 2px;
-    padding: 0 4px;
-    font-size: clamp(12px, 2cqi, 14px);
-    line-height: 1.2;
-    font-weight: 600;
-    white-space: nowrap;
+    max-width: 64px;
+    padding: 0;
+  }
+  .nav .label {
+    display: none;
   }
   .marker::after {
-    inset-inline: 10px;
+    inset-inline: 24%;
   }
 }
 @container page (width < 520px) {
   .nav {
     gap: 0;
     margin-inline: 8px;
-  }
-  .nav a {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 0;
-    font-size: clamp(10.5px, 3cqi, 13px);
-  }
-  .nav .label:has(+ .compact) {
-    display: none;
-  }
-  .nav .compact {
-    display: inline;
-  }
-  .marker::after {
-    inset-inline: 8px;
   }
 }
 

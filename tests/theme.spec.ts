@@ -99,7 +99,7 @@ test('the logo returns to the top in both palettes without closing the open proj
   await enterCode(page)
   await expect(page).toHaveURL(home)
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
-  await expect(page.locator('.nav [aria-current]')).toHaveText('Dossier')
+  await expect(page.locator('.nav [aria-current]')).toHaveAccessibleName('About')
   await expect(logo).toHaveAttribute('aria-pressed', 'true')
   await expect(logo.locator('img')).toBeVisible()
   await expect(logo).not.toHaveAttribute('title')
@@ -143,7 +143,7 @@ test('the archives change the whole portfolio and preserve the work and links', 
   await enterCode(page)
   await expect(page).toHaveTitle(/Doom’s Archives/)
   await expect(page.locator('.nav .label:visible')).toHaveText([
-    'Dossier', 'Inventions', 'Arsenal', 'Records', 'Send word',
+    'About', 'Projects', 'Skills', 'Background', 'Contact',
   ])
   await expect(page.locator('h1')).toHaveText('Doom’s Archives Ahmed Fakhry')
   await expect(page.locator('#about')).toContainText('Service record')

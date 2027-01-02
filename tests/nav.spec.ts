@@ -89,38 +89,45 @@ test.describe('with animations turned off', () => {
     await expect.poll(() => marks(page).then(({ marker }) => marker)).toEqual((await marks(page)).link)
   })
 
-  for (const width of [305, 320, 375, 520, 768]) {
-    test(`both palettes show five labeled destinations at ${width}px`, async ({ page }) => {
+  for (const width of [305, 320, 375, 520, 768, 1099, 1100, 1440]) {
+    test(`both palettes use the same navigation names at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto('/')
       await page.evaluate(() => document.fonts.ready)
       const links = nav(page).getByRole('link')
-      const compact = width < 520
-      const check = async (names: string[]) => {
-        await expect(links).toHaveText(names, { useInnerText: true })
+      const check = async () => {
+        await expect(links).toHaveCount(PARTS.length)
+        const labels = nav(page).locator('.label:visible')
+        if (width < 1100) {
+          await expect(labels).toHaveCount(0)
+          await expect(links).toHaveText(PARTS.map(() => ''), { useInnerText: true })
+        } else {
+          await expect(labels).toHaveText(PARTS)
+        }
         const toggle = (await page.locator('.header .theme').boundingBox())!
         expect(toggle.x + toggle.width).toBeLessThanOrEqual(width)
         for (const [index, link] of (await links.all()).entries()) {
-          await expect(link).toHaveAccessibleName(names[index])
+          await expect(link).toHaveAccessibleName(PARTS[index])
+          await expect(link).not.toHaveAttribute('title')
           await expect(link.locator('svg')).toBeVisible()
           const box = (await link.boundingBox())!
-          const label = (await link.locator('.label:visible').boundingBox())!
           expect(box.width).toBeGreaterThanOrEqual(width < 320 ? 40 : 44)
           expect(box.height).toBeGreaterThanOrEqual(44)
-          expect(label.x).toBeGreaterThanOrEqual(box.x)
-          expect(label.x + label.width).toBeLessThanOrEqual(box.x + box.width)
+          if (width < 1100) {
+            const icon = (await link.locator('svg').boundingBox())!
+            expect(Math.abs(icon.x + icon.width / 2 - box.x - box.width / 2)).toBeLessThan(1)
+            expect(Math.abs(icon.y + icon.height / 2 - box.y - box.height / 2)).toBeLessThan(1)
+          }
         }
         await links.nth(1).click()
         await expect(page).toHaveURL(/#projects$/)
-        await expect(chosen(page)).toHaveAccessibleName(names[1])
+        await expect(chosen(page)).toHaveAccessibleName('Projects')
         await expect.poll(() => marks(page).then(({ marker }) => marker)).toEqual((await marks(page)).link)
       }
-      await check(compact ? ['About', 'Work', 'Skills', 'History', 'Contact'] : PARTS)
+      await check()
       await page.locator('.header .logo').click()
       await enterCode(page)
-      await check(compact
-        ? ['Dossier', 'Builds', 'Arsenal', 'Records', 'Send']
-        : ['Dossier', 'Inventions', 'Arsenal', 'Records', 'Send word'])
+      await check()
     })
   }
 })
