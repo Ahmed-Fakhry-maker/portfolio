@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { archive } from '../../content/archives.ts'
 import { DoomIcon } from '../../parts/DoomIcon.tsx'
 import { icons } from './icons.ts'
 import './nav.css'
@@ -11,6 +12,7 @@ const LINKS = [
   { id: 'background', label: 'Background' },
   { id: 'contact', label: 'Contact' },
 ] as const
+const DOOM_LINKS = LINKS.map(({ id }) => ({ id, label: archive.nav[id] }))
 const IDS = LINKS.map(({ id }) => id)
 const MOVE = { duration: 460, easing: 'cubic-bezier(.3, .7, .2, 1)' }
 
@@ -51,6 +53,7 @@ function place(nav: HTMLElement, mark: HTMLElement, id: string, move: boolean) {
 
 /** The links to each part of the page, with a marker under the part being read. */
 export function Nav({ doom }: { doom: boolean }) {
+  const links = doom ? DOOM_LINKS : LINKS
   const [active, choose] = useActive(IDS)
   const nav = useRef<HTMLElement>(null)
   const marker = useRef<HTMLSpanElement>(null)
@@ -74,7 +77,7 @@ export function Nav({ doom }: { doom: boolean }) {
   return (
     <nav className="nav" aria-label="Main" ref={nav}>
       <span className="marker" ref={marker} aria-hidden="true" />
-      {LINKS.map(({ id, label }) => (
+      {links.map(({ id, label }) => (
         <a
           key={id}
           href={`#${id}`}

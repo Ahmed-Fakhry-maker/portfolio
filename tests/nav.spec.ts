@@ -3,6 +3,7 @@ import { enterCode } from './archive.ts'
 import { expect, still, test } from './page.ts'
 
 const PARTS = ['About', 'Projects', 'Skills', 'Background', 'Contact']
+const ARCHIVES = ['Dossier', 'Inventions', 'Arsenal', 'Records', 'Send word']
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Main' })
 const chosen = (page: Page) => nav(page).locator('a[aria-current=true]')
 
@@ -90,24 +91,24 @@ test.describe('with animations turned off', () => {
   })
 
   for (const width of [305, 320, 375, 520, 768, 1099, 1100, 1440]) {
-    test(`both palettes use the same navigation names at ${width}px`, async ({ page }) => {
+    test(`each palette keeps its navigation names at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto('/')
       await page.evaluate(() => document.fonts.ready)
       const links = nav(page).getByRole('link')
-      const check = async () => {
-        await expect(links).toHaveCount(PARTS.length)
+      const check = async (names: string[]) => {
+        await expect(links).toHaveCount(names.length)
         const labels = nav(page).locator('.label:visible')
         if (width < 1100) {
           await expect(labels).toHaveCount(0)
-          await expect(links).toHaveText(PARTS.map(() => ''), { useInnerText: true })
+          await expect(links).toHaveText(names.map(() => ''), { useInnerText: true })
         } else {
-          await expect(labels).toHaveText(PARTS)
+          await expect(labels).toHaveText(names)
         }
         const toggle = (await page.locator('.header .theme').boundingBox())!
         expect(toggle.x + toggle.width).toBeLessThanOrEqual(width)
         for (const [index, link] of (await links.all()).entries()) {
-          await expect(link).toHaveAccessibleName(PARTS[index])
+          await expect(link).toHaveAccessibleName(names[index])
           await expect(link).not.toHaveAttribute('title')
           await expect(link.locator('svg')).toBeVisible()
           const box = (await link.boundingBox())!
@@ -121,13 +122,13 @@ test.describe('with animations turned off', () => {
         }
         await links.nth(1).click()
         await expect(page).toHaveURL(/#projects$/)
-        await expect(chosen(page)).toHaveAccessibleName('Projects')
+        await expect(chosen(page)).toHaveAccessibleName(names[1])
         await expect.poll(() => marks(page).then(({ marker }) => marker)).toEqual((await marks(page)).link)
       }
-      await check()
+      await check(PARTS)
       await page.locator('.header .logo').click()
       await enterCode(page)
-      await check()
+      await check(ARCHIVES)
     })
   }
 })
