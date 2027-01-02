@@ -151,6 +151,32 @@ test('the archives change the whole portfolio and preserve the work and links', 
   expect(await page.locator('main').textContent()).toBe(copy)
 })
 
+test('Doom swaps all five navigation icons and both theme icons, then restores them', async ({ page }) => {
+  await page.goto('/')
+  const logo = page.locator('.header .logo')
+  const outlines = () => page.locator('.nav a svg, .theme .sun, .theme .moon').evaluateAll((icons) =>
+    icons.map((icon) => (icon.querySelector('path') ?? icon).getAttribute('d')),
+  )
+  const original = await outlines()
+  expect(original).toHaveLength(7)
+  await logo.click()
+  const doom = await outlines()
+  expect(doom).toHaveLength(7)
+  expect(new Set(doom).size).toBe(7)
+  expect(doom.every((path, i) => path && path !== original[i])).toBe(true)
+  await expect(page.locator('.theme .sun')).toBeVisible()
+  await expect(page.locator('.theme .moon')).toBeHidden()
+  await page.locator('.theme').click()
+  await expect(page.locator('.theme .moon')).toBeVisible()
+  await expect(page.locator('.theme .sun')).toBeHidden()
+  await page.reload()
+  await expect(logo).toHaveAttribute('aria-pressed', 'true')
+  expect(await outlines()).toEqual(doom)
+  await logo.click()
+  expect(await outlines()).toEqual(original)
+  await expect(page.locator('.theme .moon')).toBeVisible()
+})
+
 test.describe('the palette on a phone', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
   test('a tap is remembered independently of light and dark mode', async ({ page }) => {

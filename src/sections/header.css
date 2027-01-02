@@ -66,6 +66,22 @@
   stop-color: var(--accent-end);
 }
 
+.header .doom-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.8;
+}
+
+[data-palette='doom'] .header :is(.nav a, .theme) {
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+@media (forced-colors: active) {
+  .doom-icon path[fill] {
+    fill: currentColor;
+  }
+}
+
 /* The bar is clear over the introduction and frosts over once the page scrolls under it. */
 .header::before {
   content: '';

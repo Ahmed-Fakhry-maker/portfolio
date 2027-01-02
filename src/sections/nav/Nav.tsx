@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { archive } from '../../content/archives.ts'
+import { DoomIcon } from '../../parts/DoomIcon.tsx'
 import { icons } from './icons.ts'
 import './nav.css'
 import { useActive } from './useActive.ts'
@@ -87,9 +88,13 @@ export function Nav({ doom }: { doom: boolean }) {
             aria-current={active === id ? 'true' : undefined}
             onClick={() => choose(id)}
           >
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d={icons[id]} />
-            </svg>
+            {doom ? (
+              <DoomIcon name={id} />
+            ) : (
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d={icons[id]} />
+              </svg>
+            )}
             <span className="label">{name}</span>
           </a>
         )

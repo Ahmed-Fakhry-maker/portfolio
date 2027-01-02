@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { DoomIcon } from '../parts/DoomIcon.tsx'
 import './theme-button.css'
 import { useDoomPalette, useTheme } from './useTheme.ts'
 
@@ -37,10 +38,17 @@ export function ThemeButton() {
       aria-label={label}
       onClick={() => choose(other)}
     >
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        <path className="sun" d={SUN} />
-        <path className="moon" d={MOON} />
-      </svg>
+      {doom ? (
+        <>
+          <DoomIcon name="sun" />
+          <DoomIcon name="moon" />
+        </>
+      ) : (
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path className="sun" d={SUN} />
+          <path className="moon" d={MOON} />
+        </svg>
+      )}
     </button>
   )
 }
