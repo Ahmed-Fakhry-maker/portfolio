@@ -65,6 +65,11 @@
   color-scheme: light;
 }
 
+/* Match the hood to the site setting even before React hydrates the header. */
+[data-theme='light'] :is(.logo, .archive-seal) img {
+  content: url('/doom.svg#white');
+}
+
 @media print {
   :root {
     color-scheme: light;

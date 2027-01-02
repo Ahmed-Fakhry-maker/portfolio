@@ -26,9 +26,9 @@ export function ThemeButton() {
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]')
     if (!doom || !icon) return
     const original = icon.getAttribute('href')!
-    icon.href = '/doom.svg'
+    icon.href = theme === 'light' ? '/doom.svg#white' : '/doom.svg'
     return () => { icon.href = original }
-  }, [doom])
+  }, [doom, theme])
 
   return (
     <button
