@@ -15,6 +15,7 @@ export function Opening({ doom }: { doom: boolean }) {
             <span>{doom ? archive.heading : profile.name}</span>{' '}
             <span className="gradient">{doom ? profile.name : profile.role}</span>
           </h1>
+          {doom && <p className="role">{profile.role}</p>}
           <p className="lead">{doom ? archive.lead : profile.lead}</p>
         </div>
       </div>

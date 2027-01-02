@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { enterCode } from './archive.ts'
 import { expect, still, test } from './page.ts'
 
 const PARTS = ['About', 'Projects', 'Skills', 'Background', 'Contact']
@@ -17,7 +18,7 @@ const marks = (page: Page) =>
 
 test('each link goes to its part of the page, which starts under the bar', async ({ page }) => {
   await page.goto('/')
-  await expect(nav(page).getByRole('link')).toHaveText(PARTS)
+  await expect(nav(page).getByRole('link')).toHaveText(PARTS, { useInnerText: true })
   // How far the part's top is from the bar's foot, or 0 where the page can't scroll any further.
   const gap = (name: string) =>
     page.evaluate((name) => {
@@ -28,9 +29,9 @@ test('each link goes to its part of the page, which starts under the bar', async
     }, name)
   for (const name of [...PARTS].reverse()) {
     await nav(page).getByRole('link', { name }).click()
-    await expect(chosen(page)).toHaveText(name)
+    await expect(chosen(page)).toHaveAccessibleName(name)
     await expect.poll(() => gap(name), { message: name }).toBe(0)
-    await expect(chosen(page)).toHaveText(name)
+    await expect(chosen(page)).toHaveAccessibleName(name)
   }
 })
 
@@ -43,7 +44,7 @@ test('the bar stays at the top and the marker follows the part being read', asyn
     ['contact', 'Contact'],
   ]) {
     await page.evaluate((id) => document.getElementById(id)!.scrollIntoView({ behavior: 'instant' }), id)
-    await expect(chosen(page)).toHaveText(name)
+    await expect(chosen(page)).toHaveAccessibleName(name)
     expect(await nav(page).evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0)
     await expect.poll(() => marks(page).then(({ marker }) => marker)).toEqual((await marks(page)).link)
   }
@@ -80,16 +81,46 @@ test.describe('with animations turned off', () => {
     expect(marker).toEqual(link)
   })
 
-  for (const width of [375, 768]) {
-    test(`on a ${width}px screen the links are icons that keep their names`, async ({ page }) => {
+  test('the marker stays aligned when a tablet rotates', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 1024 })
+    await page.goto('/')
+    await expect(nav(page).locator('.marker[data-shown]')).toBeAttached()
+    await page.setViewportSize({ width: 1024, height: 900 })
+    await expect.poll(() => marks(page).then(({ marker }) => marker)).toEqual((await marks(page)).link)
+  })
+
+  for (const width of [305, 320, 375, 520, 768]) {
+    test(`both palettes show five labeled destinations at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto('/')
-      await expect(nav(page).getByRole('link')).toHaveText(PARTS)
-      for (const link of await nav(page).getByRole('link').all()) {
-        const box = (await link.boundingBox())!
-        expect(box.width).toBe(44)
-        expect(box.height).toBe(44)
+      await page.evaluate(() => document.fonts.ready)
+      const links = nav(page).getByRole('link')
+      const compact = width < 520
+      const check = async (names: string[]) => {
+        await expect(links).toHaveText(names, { useInnerText: true })
+        const toggle = (await page.locator('.header .theme').boundingBox())!
+        expect(toggle.x + toggle.width).toBeLessThanOrEqual(width)
+        for (const [index, link] of (await links.all()).entries()) {
+          await expect(link).toHaveAccessibleName(names[index])
+          await expect(link.locator('svg')).toBeVisible()
+          const box = (await link.boundingBox())!
+          const label = (await link.locator('.label:visible').boundingBox())!
+          expect(box.width).toBeGreaterThanOrEqual(width < 320 ? 40 : 44)
+          expect(box.height).toBeGreaterThanOrEqual(44)
+          expect(label.x).toBeGreaterThanOrEqual(box.x)
+          expect(label.x + label.width).toBeLessThanOrEqual(box.x + box.width)
+        }
+        await links.nth(1).click()
+        await expect(page).toHaveURL(/#projects$/)
+        await expect(chosen(page)).toHaveAccessibleName(names[1])
+        await expect.poll(() => marks(page).then(({ marker }) => marker)).toEqual((await marks(page)).link)
       }
+      await check(compact ? ['About', 'Work', 'Skills', 'History', 'Contact'] : PARTS)
+      await page.locator('.header .logo').click()
+      await enterCode(page)
+      await check(compact
+        ? ['Dossier', 'Builds', 'Arsenal', 'Records', 'Send']
+        : ['Dossier', 'Inventions', 'Arsenal', 'Records', 'Send word'])
     })
   }
 })

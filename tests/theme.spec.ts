@@ -125,6 +125,13 @@ test('the logo returns to the top in both palettes without closing the open proj
 
 test('the archives change the whole portfolio and preserve the work and links', async ({ page }) => {
   await page.goto('/')
+  const checkHighlights = async () => {
+    await expect(page.locator('.words').getByText('Software Developer', { exact: true })).toBeVisible()
+    await expect(page.locator('#about .details')).toContainText('12+ Oracle reports')
+    await expect(page.locator('#framelab .what')).toContainText('22 CV templates')
+    await expect(page.locator('#joy-studio .what')).toContainText('128 browser games')
+  }
+  await checkHighlights()
   const logo = page.locator('.header .logo')
   const title = await page.title()
   const copy = await page.locator('main').textContent()
@@ -135,11 +142,12 @@ test('the archives change the whole portfolio and preserve the work and links', 
   await logo.click()
   await enterCode(page)
   await expect(page).toHaveTitle(/Doom’s Archives/)
-  await expect(page.locator('.nav .label')).toHaveText([
+  await expect(page.locator('.nav .label:visible')).toHaveText([
     'Dossier', 'Inventions', 'Arsenal', 'Records', 'Send word',
   ])
   await expect(page.locator('h1')).toHaveText('Doom’s Archives Ahmed Fakhry')
   await expect(page.locator('#about')).toContainText('Service record')
+  await checkHighlights()
   await expect(page.locator('.row .name')).toHaveText(PROJECTS)
   await expect(page.locator('#mavora .verdict')).toBeVisible()
   const verdicts = await page.locator('.verdict').allTextContents()

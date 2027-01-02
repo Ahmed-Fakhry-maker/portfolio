@@ -76,10 +76,10 @@ export const projects: Project[] = [
   {
     id: 'framelab',
     name: 'FrameLab',
-    what: 'CV and cover letter maker that runs in the browser',
+    what: 'Built a browser editor with 22 CV templates and matching cover letters',
     tools: 'React, TypeScript, Fabric.js, Tailwind CSS',
     facts: [
-      '22 CV templates with matching letters',
+      'Start editing a CV in two clicks',
       'PDFs with real, selectable text',
       'Imports an existing PDF',
     ],
@@ -118,26 +118,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'ummah',
-    name: 'Ummah Academy',
-    what: 'Website for an online academy, in English and Arabic',
-    tools: 'React, TypeScript, Express, PostgreSQL',
-    facts: [
-      'Phase I: lessons, prices and free trial booking',
-      'Chatbot in English and Arabic',
-      'Accounts and messages come in phase II',
-    ],
-    // Its code is in a private repository.
-    links: [{ label: 'Live site', url: 'https://ummah-academy-blue.vercel.app/' }],
-    picture: {
-      large: ummah,
-      small: ummahSmall,
-      width: 1690,
-      height: 1056,
-      alt: "Ummah Academy's home page, offering Quran, Tajweed, Ijazah and Arabic lessons",
-    },
-  },
-  {
     id: 'cinema-gate',
     name: 'Cinema Gate',
     what: 'Site where members rate and review films, with details from TMDB',
@@ -162,10 +142,11 @@ export const projects: Project[] = [
   {
     id: 'joy-studio',
     name: 'Joy Studio',
-    what: 'Arcade of browser games, in English and Arabic',
+    what: 'Built a bilingual arcade with 128 browser games',
     tools: 'Astro, Svelte, TypeScript, Tailwind CSS',
     facts: [
-      '128 browser games, 25 reviewed for families',
+      'Browse 16 genres in English and Arabic',
+      '25 games reviewed for families',
       'Favorites and search with no account',
     ],
     // The code on GitHub is older than the live site.
@@ -176,6 +157,26 @@ export const projects: Project[] = [
       width: 1690,
       height: 1056,
       alt: "Joy Studio's home page, with its interactive joystick and the Family, Unrated and Adults sections",
+    },
+  },
+  {
+    id: 'ummah',
+    name: 'Ummah Academy',
+    what: 'Website for an online academy, in English and Arabic',
+    tools: 'React, TypeScript, Express, PostgreSQL',
+    facts: [
+      'Phase I: lessons, prices and free trial booking',
+      'Chatbot in English and Arabic',
+      'Accounts and messages come in phase II',
+    ],
+    // Its code is in a private repository.
+    links: [{ label: 'Live site', url: 'https://ummah-academy-blue.vercel.app/' }],
+    picture: {
+      large: ummah,
+      small: ummahSmall,
+      width: 1690,
+      height: 1056,
+      alt: "Ummah Academy's home page, offering Quran, Tajweed, Ijazah and Arabic lessons",
     },
   },
 ]

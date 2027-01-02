@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { enterCode } from './archive.ts'
 import { expect, PROJECTS, still, test } from './page.ts'
 
 const band = (page: Page, name: string) =>
@@ -69,6 +70,36 @@ test('projects open and close from the keyboard', async ({ page }) => {
 
 test.describe('with animations turned off', () => {
   test.use(still)
+  test('project toggles stay beside the titles and clear of chat in both palettes', async ({ page }) => {
+    await page.goto('/')
+    await page.evaluate(() => document.fonts.ready)
+    for (const doom of [false, true]) {
+      if (doom) {
+        await page.locator('.header .logo').click()
+        await enterCode(page)
+      }
+      for (const width of [305, 320, 375, 390, 700, 768, 1100, 1440]) {
+        await page.setViewportSize({ width, height: 812 })
+        const signs = page.locator('.row .name .sign')
+        await expect(signs).toHaveCount(PROJECTS.length)
+        const tallest = await page.locator('.row .name').evaluateAll((names) =>
+          Math.max(...names.map((name) => name.getBoundingClientRect().height)),
+        )
+        expect(tallest, `single-line titles at ${width}px`).toBeLessThanOrEqual(43)
+        const chat = (await page.locator('.chat-launcher').boundingBox())!
+        const right = await signs.evaluateAll((items) =>
+          Math.max(...items.map((item) => item.getBoundingClientRect().right)),
+        )
+        expect(right, `width ${width}, doom ${doom}`).toBeLessThanOrEqual(chat.x - 8)
+      }
+      await page.setViewportSize({ width: 320, height: 720 })
+      await page.locator('#ummah .sign').click()
+      await expect(open(page)).toHaveText(['Ummah Academy'])
+      await page.locator('#ummah .sign').click()
+      await expect(open(page)).toHaveCount(0)
+    }
+  })
+
   test('projects open without sliding', async ({ page }) => {
     await page.goto('/')
     await band(page, 'Paylane').click()

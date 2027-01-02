@@ -75,32 +75,51 @@
   }
 }
 
-/* Only the icons, from tablets down. Each link keeps its name for screen readers and on hover. */
+.nav .compact {
+  display: none;
+}
+
+/* Keep all five destinations one tap away, with their names under the icons. */
 @container page (width < 1100px) {
   .nav {
-    margin-left: 20px;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    margin-inline: clamp(8px, 3cqi, 24px);
   }
   .nav a {
+    flex: 1 1 auto;
+    flex-direction: column;
     justify-content: center;
-    width: 44px;
-    padding: 0;
-  }
-  .nav .label {
-    display: none;
+    max-width: 112px;
+    min-height: 50px;
+    gap: 2px;
+    padding: 0 4px;
+    font-size: clamp(12px, 2cqi, 14px);
+    line-height: 1.2;
+    font-weight: 600;
+    white-space: nowrap;
   }
   .marker::after {
     inset-inline: 10px;
   }
 }
-@container page (width < 700px) {
+@container page (width < 520px) {
   .nav {
     gap: 0;
-    margin-left: 8px;
+    margin-inline: 8px;
   }
-}
-@container page (width < 360px) {
   .nav a {
-    width: 36px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    font-size: clamp(10.5px, 3cqi, 13px);
+  }
+  .nav .label:has(+ .compact) {
+    display: none;
+  }
+  .nav .compact {
+    display: inline;
   }
   .marker::after {
     inset-inline: 8px;

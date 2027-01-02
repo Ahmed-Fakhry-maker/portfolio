@@ -11,8 +11,8 @@ export const archive = {
     contact: 'Send word',
   },
   heading: 'Doom’s Archives',
-  lead: 'A software developer in Cairo has earned Doom’s attention. Inspect his web and Windows applications, from interface to database.',
-  service: 'Ahmed built an APEX search page and more than eleven reports for finance, HR and supply chain teams using SQL and PL/SQL.',
+  lead: 'Ahmed’s work in Cairo has earned Doom’s attention. Inspect his web and Windows applications, from interface to database.',
+  service: 'Ahmed built 12+ Oracle reports for finance, HR and supply chain teams and an APEX search page using SQL and PL/SQL.',
   research: 'Even a university timetable must obey its constraints. This review compares algorithms for assigning courses to time slots.',
   invitation: 'Ahmed is open to software development roles. Tell him what you’re building and which problem has defied you so far.',
 }
@@ -31,7 +31,7 @@ const entries: Record<string, Entry> = {
     verdict: 'A reminder should command my attention, then surrender the screen.',
   },
   framelab: {
-    what: 'Prepare your CV and cover letter in the browser',
+    what: 'Choose from 22 CV templates, each with a matching cover letter',
     action: 'Open editor',
     verdict: 'A résumé fit for the archives. I can even search the PDF for “TypeScript”.',
   },

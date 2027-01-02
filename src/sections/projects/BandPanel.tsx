@@ -3,7 +3,7 @@ import { LinkButton } from '../../parts/LinkButton.tsx'
 
 /** How wide the picture is on phones, tablets and desktops, so the browser picks the right file. */
 const SIZES =
-  '(width < 700px) calc(100vw - 40px), (width < 1100px) calc(100vw - 360px), (width < 1440px) 62vw, 845px'
+  '(width < 700px) calc(100vw - 40px), (width < 1100px) calc(100vw - 392px), (width < 1440px) 62vw, 845px'
 
 type Props = { project: Project; open: boolean; loading: 'eager' | 'lazy' }
 

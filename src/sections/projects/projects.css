@@ -75,7 +75,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: calc((100% - 48px) / 3) minmax(0, 1fr) 40px;
+  grid-template-columns: calc((100% - 48px) / 3) minmax(0, 1fr);
   align-items: center;
   column-gap: 24px;
   width: 100%;
@@ -102,9 +102,10 @@
 .name {
   display: flex;
   align-items: center;
-  gap: 0.45em;
+  width: fit-content;
+  gap: 0.38em;
   color: var(--project);
-  font-size: min(2.9cqi, 34px);
+  font-size: min(2.55cqi, 34px);
   font-weight: 600;
   line-height: 42px;
   letter-spacing: -0.025em;
@@ -136,9 +137,10 @@
 
 .sign {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   color: var(--project);
   background: color-mix(in srgb, var(--project) 14%, var(--paper));
@@ -257,7 +259,7 @@
   }
 
   .row {
-    grid-template-columns: 240px minmax(0, 1fr) 36px;
+    grid-template-columns: 272px minmax(0, 1fr);
     min-height: 104px;
     padding-block: 20px;
   }
@@ -269,12 +271,12 @@
   }
 
   .sign {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
   }
 
   .panel {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 272px minmax(0, 1fr);
     padding-bottom: 40px;
   }
 
@@ -289,22 +291,22 @@
   }
 
   .row {
-    grid-template-columns: minmax(0, 1fr) 34px;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    column-gap: 12px;
     min-height: 0;
     padding-block: 24px;
   }
 
   .name {
-    font-size: clamp(23px, 7.25cqi, 27px);
-    line-height: 34px;
+    /* Leave the lower-right chat button a clear lane, even on the longest title. */
+    max-width: calc(100% - 64px);
+    font-size: clamp(17px, 10cqi - 14px, 27px);
+    line-height: 1.2;
     letter-spacing: -0.022em;
   }
 
   .about {
-    grid-area: 2 / 1 / 3 / -1;
-    margin-top: 4px;
+    margin-top: 8px;
   }
 
   .what {
@@ -317,9 +319,8 @@
   }
 
   .sign {
-    grid-area: 1 / 2;
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
   }
 
   .panel {

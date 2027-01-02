@@ -117,24 +117,23 @@
   pointer-events: none;
 }
 
-/* The links follow the logo and the button goes to the right. */
-@container page (width < 1100px) {
-  .header .theme {
-    margin-left: auto;
-  }
-}
 @container page (width < 700px) {
   .skip {
     top: 8px;
   }
 }
-/* The smallest phones: the tile shrinks a little so the five links and the button still fit. */
+/* Make room for the captions before reducing the two outer tiles. */
+@container page (width < 380px) {
+  .header.wrap {
+    padding-inline: clamp(6px, 20cqi - 58px, 18px);
+  }
+}
 @container page (width < 360px) {
-  .logo {
+  .header :is(.logo, .theme) {
     width: 36px;
     height: 36px;
   }
-  .logo svg {
+  .header .logo svg {
     width: 20px;
     height: 16px;
   }

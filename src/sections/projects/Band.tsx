@@ -28,11 +28,11 @@ export function Band({ project, open, loading, onPress }: Props) {
               <path d={icons[id] ?? icons.default} />
             </svg>
             {name}
+            <span className="sign" aria-hidden="true" />
           </span>{' '}
           <span className="about">
             <span className="what">{what}</span> <span className="tools">{tools}</span>
           </span>
-          <span className="sign" aria-hidden="true" />
         </button>
       </h3>
       <BandPanel project={project} open={open} loading={loading} />
