@@ -32,10 +32,10 @@ type Job = {
 /** Where a step starts on the screen. Nowhere, for a line that only phones or only desktops have. */
 const place = ({ range, node }: Step): DOMRect | undefined => (range ?? node).getClientRects()[0]
 
-const inGradient = ({ node }: Line) => node.parentElement!.matches('.gradient')
+const inGradient = ({ node }: Line) => node.parentElement?.matches('.gradient')
 
 /** Starts the typing. The returned function ends it and leaves the whole text in place. */
-export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
+export function typeWhenReached(parts: NodeListOf<HTMLElement>, seen: WeakSet<HTMLElement>): () => void {
   const untyped = new Highlight()
   CSS.highlights.set('untyped', untyped)
   const jobs = new Map<Element, Job>() // the parts that aren't finished
@@ -81,6 +81,7 @@ export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
   }
 
   function begin(job: Job, wait: number) {
+    seen.add(job.part)
     view.unobserve(job.part)
     job.time = -Math.max(0, wait) - LEAD
     const first = job.steps.find((step) => step.range && place(step))
@@ -202,13 +203,18 @@ export function typeWhenReached(parts: NodeListOf<HTMLElement>): () => void {
   // In a background tab, the typing stops and goes on where it stopped.
   document.addEventListener('visibilitychange', () => document.hidden && (last = 0), { signal })
   for (const part of parts) {
+    // Rebuild ranges for new copy without making the visitor reread a typed section.
+    if (seen.has(part)) continue
     cover(part)
     // Someone using the keyboard doesn't have to wait.
-    part.addEventListener('focusin', () => finish(jobs.get(part)), { signal })
+    part.addEventListener('focusin', () => {
+      seen.add(part)
+      finish(jobs.get(part))
+    }, { signal })
   }
   const late = new Promise((go) => setTimeout(go, FONT))
   Promise.race([document.fonts.ready, late]).then(() => {
-    if (!signal.aborted) for (const part of parts) view.observe(part)
+    if (!signal.aborted) for (const part of jobs.keys()) view.observe(part)
   })
 
   return () => {

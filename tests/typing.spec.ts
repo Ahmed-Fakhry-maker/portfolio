@@ -40,6 +40,21 @@ const timeTyping = (page: Page) =>
     seen.observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] })
   })
 
+test('opening the archives while typing reveals the new words and types later sections', async ({ page }) => {
+  await page.goto('/')
+  const logo = page.locator('.header .logo')
+  await page.locator('.words .caret').waitFor({ state: 'attached' })
+  await logo.click()
+  await expect(page.locator('h1')).toContainText('Doom’s Archives')
+  expect(await untyped(page, 'anywhere', '.words')).toEqual([])
+  expect(await untyped(page, 'anywhere', '.contact')).toContain('State your proposal.')
+  await page.locator('#contact').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+  await typed(page)
+  await logo.click()
+  await expect(page.locator('#contact h2')).toHaveText("Let's build something that ships.")
+  expect(await untyped(page, 'on screen', '.contact')).toEqual([])
+})
+
 /** Stops the frames for three seconds in the middle of the typing, with the tab hidden or not. */
 const breakInTyping = async (page: Page, hidden: boolean) => {
   await page.addInitScript(() => {

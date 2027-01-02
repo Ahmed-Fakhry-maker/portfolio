@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { archive, inventions } from '../../content/archives.ts'
 import { projects } from '../../content/projects.ts'
 import { Band } from './Band.tsx'
 import './projects.css'
@@ -15,7 +16,7 @@ function usePageLoaded() {
   return loaded
 }
 
-export function Projects() {
+export function Projects({ doom }: { doom: boolean }) {
   const [open, setOpen] = useState<string | null>(projects[0].id)
   const slideFrom = useSlide(open)
   const loaded = usePageLoaded()
@@ -23,9 +24,9 @@ export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title">
       <h2 className="hidden" id="projects-title">
-        Projects
+        {doom ? archive.nav.projects : 'Projects'}
       </h2>
-      {projects.map((project, i) => (
+      {(doom ? inventions : projects).map((project, i) => (
         <Band
           key={project.id}
           project={project}

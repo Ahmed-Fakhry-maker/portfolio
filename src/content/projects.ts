@@ -17,6 +17,7 @@ export type Project = {
   id: string
   name: string
   what: string
+  verdict?: string
   tools: string
   facts: string[]
   links: { label: string; url: string }[]

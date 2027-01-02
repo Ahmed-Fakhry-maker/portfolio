@@ -199,6 +199,19 @@
   margin-top: 32px;
 }
 
+.facts .verdict {
+  margin-top: 24px;
+  padding-left: 16px;
+  border-left: 2px solid var(--project);
+  text-wrap: pretty;
+}
+
+.verdict strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--project);
+}
+
 .band .button {
   border-color: color-mix(in srgb, var(--project) 52%, transparent);
   background: var(--surface);
@@ -235,6 +248,14 @@
 }
 
 @container page (700px <= width < 1100px) {
+  [data-palette='doom'] .facts {
+    padding-right: 0;
+  }
+
+  [data-palette='doom'] .facts .button {
+    padding-inline: 8px;
+  }
+
   .row {
     grid-template-columns: 240px minmax(0, 1fr) 36px;
     min-height: 104px;
@@ -263,6 +284,10 @@
 }
 
 @container page (width < 700px) {
+  [data-palette='doom'] .facts .button {
+    padding-inline: 14px;
+  }
+
   .row {
     grid-template-columns: minmax(0, 1fr) 34px;
     align-items: start;

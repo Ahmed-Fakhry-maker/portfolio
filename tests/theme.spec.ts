@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, still, test, visitIn } from './page.ts'
+import { expect, PROJECTS, still, test, visitIn } from './page.ts'
 
 test.use(still)
 
@@ -110,6 +110,39 @@ test('the logo swaps every project palette in place and restores the original', 
   expect(await accents()).toEqual(original)
   expect(page.url()).toBe(hash)
   expect(await page.evaluate(() => scrollY)).toBe(position)
+})
+
+test('the archives change the whole portfolio and preserve the work and links', async ({ page }) => {
+  await page.goto('/')
+  const logo = page.locator('.header .logo')
+  const title = await page.title()
+  const copy = await page.locator('main').textContent()
+  const destinations = () => page.locator('main a').evaluateAll((links) =>
+    links.map((link) => link.getAttribute('href')),
+  )
+  const links = await destinations()
+  await logo.click()
+  await expect(page).toHaveTitle(/Doom’s Archives/)
+  await expect(page.locator('.nav .label')).toHaveText([
+    'Dossier', 'Inventions', 'Arsenal', 'Records', 'Send word',
+  ])
+  await expect(page.locator('h1')).toHaveText('Doom’s Archives Ahmed Fakhry')
+  await expect(page.locator('#about')).toContainText('Service record')
+  await expect(page.locator('.row .name')).toHaveText(PROJECTS)
+  await expect(page.locator('#mavora .verdict')).toBeVisible()
+  const verdicts = await page.locator('.verdict').allTextContents()
+  expect(new Set(verdicts).size).toBe(PROJECTS.length)
+  await expect(page.locator('#skills-title')).toHaveText('Technical arsenal')
+  await expect(page.locator('#background')).toContainText('Academic record')
+  await expect(page.locator('#contact h2')).toHaveText('State your proposal.')
+  expect(await destinations()).toEqual(links)
+
+  await page.reload()
+  await expect(page.locator('h1')).toContainText('Doom’s Archives')
+  await logo.click()
+  await expect(page).toHaveTitle(title)
+  await expect(page.locator('.verdict')).toHaveCount(0)
+  expect(await page.locator('main').textContent()).toBe(copy)
 })
 
 test.describe('the palette on a phone', () => {

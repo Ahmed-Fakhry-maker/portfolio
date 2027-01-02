@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { archive } from '../content/archives.ts'
 import { cv, email, github, linkedin, phone } from '../content/profile.ts'
 import './contact.css'
 
@@ -80,27 +81,32 @@ function WayCard({ icon, label, value, href }: Way) {
   )
 }
 
-export function Contact() {
+export function Contact({ doom }: { doom: boolean }) {
   return (
     <section className="contact wrap" id="contact">
       <div className="top">
         <div className="intro">
-          <p className="label">Get in touch</p>
-          <h2>Let’s build something that ships.</h2>
+          <p className="label">{doom ? 'Direct line to Cairo' : 'Get in touch'}</p>
+          <h2>{doom ? 'State your proposal.' : "Let's build something that ships."}</h2>
           <p className="lead">
-            Available for a software development position. Send me a message and let me know what
-            you’re working on.
+            {doom
+              ? archive.invitation
+              : "Available for a software development position. Send me a message and let me know what you're working on."}
           </p>
         </div>
         <div className="ways">
           {ways.map((way) => (
-            <WayCard key={way.icon} {...way} />
+            <WayCard
+              key={way.icon}
+              {...way}
+              value={doom && way.icon === 'cv' ? 'Open dossier (PDF)' : way.value}
+            />
           ))}
         </div>
       </div>
       <div className="end">
         <p>© 2026 Ahmed Fakhry</p>
-        <p>Built with React, TypeScript and Vite</p>
+        <p>{doom ? 'Archives powered by' : 'Built with'} React, TypeScript and Vite</p>
       </div>
     </section>
   )

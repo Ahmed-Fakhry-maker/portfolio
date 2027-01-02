@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { archive } from '../../content/archives.ts'
 import { icons } from './icons.ts'
 import './nav.css'
 import { useActive } from './useActive.ts'
@@ -49,7 +50,7 @@ function place(nav: HTMLElement, mark: HTMLElement, id: string, move: boolean) {
 }
 
 /** The links to each part of the page, with a marker under the part being read. */
-export function Nav() {
+export function Nav({ doom }: { doom: boolean }) {
   const [active, choose] = useActive(IDS)
   const nav = useRef<HTMLElement>(null)
   const marker = useRef<HTMLSpanElement>(null)
@@ -74,21 +75,25 @@ export function Nav() {
   return (
     <nav className="nav" aria-label="Main" ref={nav}>
       <span className="marker" ref={marker} aria-hidden="true" />
-      {LINKS.map(({ id, label }) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          title={label}
-          aria-label={label}
-          aria-current={active === id ? 'true' : undefined}
-          onClick={() => choose(id)}
-        >
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d={icons[id]} />
-          </svg>
-          <span className="label">{label}</span>
-        </a>
-      ))}
+      {LINKS.map(({ id, label }) => {
+        const name = doom ? archive.nav[id] : label
+        const description = doom ? `${name} · ${label}` : label
+        return (
+          <a
+            key={id}
+            href={`#${id}`}
+            title={description}
+            aria-label={description}
+            aria-current={active === id ? 'true' : undefined}
+            onClick={() => choose(id)}
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d={icons[id]} />
+            </svg>
+            <span className="label">{name}</span>
+          </a>
+        )
+      })}
     </nav>
   )
 }

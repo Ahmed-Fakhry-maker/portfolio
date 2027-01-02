@@ -1,28 +1,30 @@
+import { archive } from '../content/archives.ts'
 import { job } from '../content/background.ts'
 import { profile } from '../content/profile.ts'
 import { Card } from '../parts/Card.tsx'
 import { Backdrop } from './backdrop/Backdrop.tsx'
 import './opening.css'
 
-export function Opening() {
+export function Opening({ doom }: { doom: boolean }) {
   return (
-    <section className="opening wrap grid" id="about" aria-label="About">
+    <section className="opening wrap grid" id="about" aria-label={doom ? archive.nav.about : 'About'}>
       <Backdrop />
       <div className="words">
         <div>
           <h1>
-            <span>{profile.name}</span> <span className="gradient">{profile.role}</span>
+            <span>{doom ? archive.heading : profile.name}</span>{' '}
+            <span className="gradient">{doom ? profile.name : profile.role}</span>
           </h1>
-          <p className="lead">{profile.lead}</p>
+          <p className="lead">{doom ? archive.lead : profile.lead}</p>
         </div>
       </div>
       <Card
-        label="Experience"
+        label={doom ? 'Service record' : 'Experience'}
         value={job.length}
         heading="h2"
         title={job.company}
         role={job.role}
-        details={job.details}
+        details={doom ? archive.service : job.details}
       >
         <dl>
           {job.times.map(({ kind, when }) => (

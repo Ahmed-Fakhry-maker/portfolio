@@ -20,11 +20,17 @@ export function BandPanel({ project, open, loading }: Props) {
         </ul>
         <div className="links">
           {links.map(({ label, url }, i) => (
-            <LinkButton key={label} href={url} filled={i === 0}>
+            <LinkButton key={url} href={url} filled={i === 0}>
               {label}
             </LinkButton>
           ))}
         </div>
+        {project.verdict && (
+          <p className="verdict">
+            <strong>Doom’s verdict</strong>
+            {project.verdict}
+          </p>
+        )}
       </div>
       <img
         loading={loading}
