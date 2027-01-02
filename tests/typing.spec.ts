@@ -52,7 +52,9 @@ test('opening the archives while typing reveals the new words and types later se
   await typed(page)
   await logo.click()
   await expect(page.locator('#contact h2')).toHaveText("Let's build something that ships.")
-  expect(await untyped(page, 'on screen', '.contact')).toEqual([])
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+  expect(await untyped(page, 'anywhere', '.contact')).toEqual([])
+  expect(await untyped(page, 'on screen', '.words')).toEqual([])
 })
 
 /** Stops the frames for three seconds in the middle of the typing, with the tab hidden or not. */
